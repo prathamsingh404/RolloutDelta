@@ -1,0 +1,2 @@
+# Matched pilot extension
+Before stress testing, fix tasks 0, 1, 2 at init 0 and seed 4, 220 steps. For each run clean, 45% darkening, then darkening with 8-step observation delay and left 35% mask. Test all remaining subsets at task 0 and repeat full stress. These are exploratory single draws. Delays use initial observation padding. Confirmatory statistics belong to the inexpensive push benchmark. Exit on infrastructure error.

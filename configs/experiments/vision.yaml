@@ -1,0 +1,9 @@
+env: libero_spatial
+task: 0
+policy: smolvla
+horizon: 220
+seed: 4
+factors:
+  - {kind: brightness, value: -0.45, unit: fraction}
+  - {kind: observation_delay, value: 8, unit: steps}
+  - {kind: occlusion, value: 0.35, unit: fraction}
