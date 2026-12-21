@@ -96,6 +96,7 @@ class Factor(Strict):
 
 class Scenario(Strict):
     env: Literal["push", "synthetic", "libero_spatial"] = "push"
+    initial_index: int = Field(default=0, ge=0, le=49)
     task: int = Field(default=0, ge=0, le=9)
     policy: str = "servo"
     horizon: int = Field(default=60, ge=1, le=500)
@@ -105,7 +106,7 @@ class Scenario(Strict):
     @model_validator(mode="after")
     def validate_contract(self):
         if self.policy not in POLICIES[self.env] or (
-            self.env != "libero_spatial" and self.task
+            self.env != "libero_spatial" and (self.task or self.initial_index)
         ):
             raise ValueError("unsupported policy or task")
         seen = set()
@@ -132,7 +133,12 @@ class Scenario(Strict):
     @property
     def identity(self):
         return hashlib.sha256(
-            json.dumps(self.model_dump(), sort_keys=True).encode()
+            json.dumps(
+                self.model_dump(
+                    exclude={"initial_index"} if not self.initial_index else set()
+                ),
+                sort_keys=True,
+            ).encode()
         ).hexdigest()
 
     @classmethod

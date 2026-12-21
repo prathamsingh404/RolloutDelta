@@ -124,7 +124,7 @@ def libero(s, actions=None):
             np.dtypes.Float32DType,
         ]
     ):
-        init = np.asarray(torch.load(path, weights_only=True)[0])
+        init = np.asarray(torch.load(path, weights_only=True)[s.initial_index])
     env = OffScreenRenderEnv(
         bddl_file_name=str(
             Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file
@@ -144,6 +144,10 @@ def libero(s, actions=None):
         def state():
             return env.sim.get_state().flatten().copy()
 
+        from .geometry import classify, score, spatial_frame
+
+        frames = [spatial_frame(env)]
+        mismatches = int(score(frames[0]))
         states = [state()]
         q = [env.sim.data.qpos.copy()]
         rows = []
@@ -192,6 +196,8 @@ def libero(s, actions=None):
             ts = time.perf_counter()
             raw, reward, done, _ = env.step(applied)
             ok = bool(env.check_success())
+            frames.append(spatial_frame(env))
+            mismatches += int(score(frames[-1]) != ok)
             states.append(state())
             q.append(env.sim.data.qpos.copy())
             rows.append(
@@ -206,6 +212,7 @@ def libero(s, actions=None):
             )
         }
         data.update(
+            geometry=np.array(frames[1:]),
             q=np.array(q),
             state=np.array(states),
             image_hash=np.array(images, dtype=np.uint8),
@@ -216,9 +223,12 @@ def libero(s, actions=None):
             "success" if ok else "unknown" if done else "timeout",
             data,
             dict(
+                geometry_mismatches=mismatches,
+                initial_geometry=frames[0].tolist(),
+                diagnosis=classify(frames, ok),
                 task_name=task.name,
                 instruction=task.language,
-                initial_index=0,
+                initial_index=s.initial_index,
                 steps=len(rows),
                 control_hz=env.env.control_freq,
                 physics_hz=1 / env.sim.model.opt.timestep,
