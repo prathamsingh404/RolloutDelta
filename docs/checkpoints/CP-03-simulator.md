@@ -1,0 +1,1 @@
+pytest tests/test_push.py passed. Independently checked the final pair of X coordinates against 0.22 m and the contact count. Full integration trajectory matched recorded action replay. Separate RGB run returned 41×96×128×3. No learned control in this test.
