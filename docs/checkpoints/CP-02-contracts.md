@@ -1,0 +1,1 @@
+Run pytest tests/test_core.py for the synthetic pair and its clean control. Factors have explicit units, finite ranges, ordered prerequisites and adapter checks. A rollout start consumes one budget unit even on an error. The wall cap governs admission, not preemption.
