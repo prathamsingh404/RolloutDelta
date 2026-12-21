@@ -8,7 +8,7 @@ A robot times out after the cameras get darker, part of each image is covered an
 
 **In the included SmolVLA experiment the answer changed with the seed.** The original failure replayed exactly. Eight steps of delay alone reproduced it on the search seed. On the two fresh seeds, that smaller case timed out once and succeeded once. That is too little evidence to certify a stable regression case.
 
-RolloutDelta is a research prototype. Start with the [CPU failure bundle](evidence/bench/reduced), the [SmolVLA bundle](evidence/confirm/original), the [technical report](docs/REPORT.md), [verification record](VERIFICATION_REPORT.md) or [learning guide](docs/learning_guide/00_learning_roadmap.md).
+RolloutDelta is a research prototype. Start with the [CPU failure bundle](evidence/bench/reduced), the [SmolVLA bundle](evidence/confirm/original), the [technical report](docs/REPORT.md) ([PDF](output/pdf/RolloutDelta.pdf)), [verification record](VERIFICATION_REPORT.md) or [learning guide](docs/learning_guide/00_learning_roadmap.md).
 
 ## The Engineering Problem
 
@@ -28,7 +28,7 @@ This project keeps the original case, records attempted simplifications, and tes
 | Environment | Controller | Scope |
 | --- | --- | --- |
 | push | servo, slow | MuJoCo velocity control of a slider pushing a free block. CPU, optional top camera. Slow is an intentional regression fixture. |
-| libero_spatial | smolvla | CUDA, LeRobot 0.4.4 and hf-libero 0.1.6. Tested task indices 0, 1, 2 at initialization 0. Others unqualified. |
+| libero_spatial | smolvla, smolvla_contiguous | CUDA, LeRobot 0.4.4 and hf-libero 0.1.6. Tested task indices 0, 1, 2 at initialization 0. Others unqualified. |
 | synthetic | single, and, flaky, nonmonotone | Unit fixtures only. No physical trajectory. |
 
 The push policy observes block X. Visual changes affect the camera stream only. SmolVLA sees two images, eight state values and the instruction. Its 50-action prediction is consumed ten steps at a time. An observation disturbance between replans may never influence a command. See [adapter notes](research/upstream_compatibility.md).
@@ -191,6 +191,10 @@ The combined condition adds eight observation steps of delay and masks the left 
 
 [All 15 search episodes](evidence/vla) · [Confirmation and replay](evidence/confirm) · [Regression results](evidence/bench/regression/report.json) · [Resource and replay plots](evidence/bench/execution.png)
 
+### Upstream compatibility check
+
+The first implementation and LeRobot wrapper agreed on task-0 success but stopped at 74 and 73 controls respectively. The first state matched and the first command differed. With contiguous image tensors before the camera flip, the new smolvla_contiguous configuration matched all 73 state observations, commands and applied actions exactly. Both configurations use identical weights. This is one matched trajectory using the upstream wrapper and observation utility, with a shared policy loader. It does not establish parity for every task or every release. Repeating the nine matched episodes with contiguous inputs preserved every terminal outcome. Clean successes took 73, 115 and 93 controls. Darkened successes took 72, 105 and 95. All combined cases timed out at 220. The earlier failure bundles and all figures above retain the original input layout. [Control](evidence/upstream) · [Layout test](evidence/layout) · [Paired repeat](evidence/matched).
+
 ## Hardware Requirements
 
 Python 3.11 and CPU suffice for the push benchmark. The tested GPU was an RTX 5050 Laptop with 8,151 MiB reported memory, driver 621.40, Ryzen 7 260 and about 23.3 GiB visible system RAM. In the 15-run VLA pilot the PyTorch peaks reached 1,271,506,432 allocated and 1,323,302,912 reserved bytes. Maximum end-of-episode process RSS was 3,695,226,880 bytes. CUDA context and rendering memory are outside those allocator figures. The first run includes startup. A 20 Hz simulation control setting does not imply real-time inference.
@@ -212,6 +216,10 @@ $env:HF_HUB_OFFLINE = "1"
 .\.robot\Scripts\python scripts/check_pilot.py
 .\.robot\Scripts\python scripts/vla.py runs/vla
 .\.robot\Scripts\python scripts/confirm_vla.py runs/vla runs/confirm
+.\.robot\Scripts\python scripts/upstream.py runs/upstream
+.\.robot\Scripts\python scripts/layout.py runs/layout
+.\.robot\Scripts\python scripts/matched.py runs/matched
+python scripts/check_layout.py
 .\.robot\Scripts\rollout-delta replay --artifact evidence/confirm/original --mode closed-loop
 ```
 
