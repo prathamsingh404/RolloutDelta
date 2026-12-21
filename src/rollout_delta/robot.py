@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .engine import Episode, PolicyError
+from .disturb import control, delay, pixels, language
 
 REV = "1611e7bf8e0769ca05e39c7604fdee32a96dd82d"
 
@@ -82,7 +83,7 @@ def prepare(raw):
 def libero(s, actions=None):
     import torch
     from lerobot.envs.libero import (
-        LiberoEnv,
+        OffScreenRenderEnv,
         _get_suite,
         get_libero_dummy_action,
         get_libero_path,
@@ -92,6 +93,8 @@ def libero(s, actions=None):
         try:
             model, pre, post, digests = load()
             model.reset()
+            if any(len(q) for q in model._queues.values()):
+                raise PolicyError("stale policy queue")
         except Exception as e:
             raise PolicyError(str(e)) from e
     else:
@@ -117,11 +120,16 @@ def libero(s, actions=None):
         ]
     ):
         init = np.asarray(torch.load(path, weights_only=True)[0])
-    wrapper = LiberoEnv(suite, s.task, s.env, init_states=False)
-    env = wrapper._env
+    env = OffScreenRenderEnv(
+        bddl_file_name=str(
+            Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file
+        ),
+        camera_heights=256,
+        camera_widths=256,
+    )
     try:
         env.seed(s.seed)
-        env.reset()
+        env.env.reset()
         raw = env.set_init_state(init)
         for _ in range(10):
             raw, *_ = env.step(get_libero_dummy_action())
@@ -135,9 +143,15 @@ def libero(s, actions=None):
         q = [env.sim.data.qpos.copy()]
         rows = []
         images = []
+        observations = []
+        commands = []
         for i in range(s.horizon):
             t = time.perf_counter()
-            obs = prepare(raw)
+            observations.append(raw)
+            delayed = delay(observations, s, i, "observation").copy()
+            for j, k in enumerate(("agentview_image", "robot0_eye_in_hand_image")):
+                delayed[k] = pixels(delayed[k], s, i, j)
+            obs = prepare(delayed)
             images.append(
                 list(
                     hashlib.sha256(
@@ -152,7 +166,7 @@ def libero(s, actions=None):
             x = obs["observation.state"].numpy()[0]
             if x.shape != (8,):
                 raise ValueError("state dimensions")
-            obs["task"] = [task.language]
+            obs["task"] = [language(task.language, s, i)]
             if actions is None:
                 try:
                     with torch.inference_mode():
@@ -168,7 +182,8 @@ def libero(s, actions=None):
                 cmd = actions[i]
             if cmd.shape != (7,) or not np.isfinite(cmd).all():
                 raise PolicyError("invalid action")
-            applied = np.clip(cmd, -1, 1)
+            commands.append(cmd)
+            applied = control(commands, s, i, 1) if actions is None else cmd
             ts = time.perf_counter()
             raw, reward, done, _ = env.step(applied)
             ok = bool(env.check_success())
@@ -215,4 +230,4 @@ def libero(s, actions=None):
             ),
         )
     finally:
-        wrapper.close()
+        env.close()

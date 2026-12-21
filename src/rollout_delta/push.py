@@ -6,6 +6,7 @@ import mujoco as mj
 import numpy as np
 
 from .engine import Episode
+from .disturb import pixels, delay, control
 
 STATE = mj.mjtState.mjSTATE_INTEGRATION
 
@@ -14,7 +15,7 @@ def xml(s):
     return f"""<mujoco><option timestep="0.002" integrator="implicitfast"/>
  <worldbody>
  <light pos="0 0 1"/>
- <camera name="top" pos="0.1 0 0.7"/>
+ <camera euler="0 0 {s.value("camera")}" name="top"  pos="0.1 0 0.7"/>
  <geom type="plane" size="1 1 .1" friction=".1 .005 .0001"/>
  <body name="finger" pos="-.07 0 .03"><joint type="slide" axis="1 0 0"/>
  <geom type="box" size=".015 .06 .025" mass=".5" rgba=".2 .4 .9 1"/></body>
@@ -45,6 +46,11 @@ def push(s, render=False, actions=None, initial=None):
     q = [d.qpos.copy()]
     if d.qpos[1] >= 0.22:
         raise ValueError("pre-satisfied goal")
+    render = render or any(
+        f.kind in ("brightness", "camera", "noise", "occlusion") for f in s.factors
+    )
+    commands = []
+    observations = []
     renderer = mj.Renderer(m, height=96, width=128) if render else None
     rows = []
     frames = []
@@ -52,11 +58,17 @@ def push(s, render=False, actions=None, initial=None):
         for i in range(s.horizon):
             if renderer:
                 renderer.update_scene(d, camera="top")
-                frames.append(renderer.render())
+                frames.append(pixels(renderer.render(), s, i))
             t = time.perf_counter()
-            obs = float(d.qpos[1])
+            observations.append(float(d.qpos[1]))
+            obs = delay(observations, s, i, "observation")
             cmd = min(0.32 if s.policy == "servo" else 0.19, max(0, 4 * (0.28 - obs)))
-            u = cmd if actions is None else float(actions[i, 0])
+            commands.append(np.array([cmd]))
+            u = (
+                float(control(commands, s, i, 0.5)[0])
+                if actions is None
+                else float(actions[i, 0])
+            )
             if not -0.5 <= u <= 0.5:
                 raise ValueError("invalid control")
             d.ctrl[0] = u
