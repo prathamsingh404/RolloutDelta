@@ -1,0 +1,1 @@
+19 tests passed including invalid bounds, zero values, timed delay, friction, position, mass and controller scaling. Two frames with 20 degree top-camera roll differed by mean absolute 6.391 intensity levels with identical qpos. Brightness is post-render pixel scaling. No photometric simulation claim. The numeric push policy cannot observe pixel edits.
