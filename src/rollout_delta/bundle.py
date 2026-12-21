@@ -130,3 +130,82 @@ def write(ep: Episode, path, parent=None):
         "".join(f"{digest(p / k)}  {k}\n" for k in sorted(FILES))
     )
     return p
+
+
+def read(path):
+    p = Path(path)
+    if {f.name for f in p.iterdir()} != FILES | {"checksums.sha256"}:
+        raise ValueError("missing or unexpected file")
+    if any(
+        f.is_symlink() or not f.is_file() or f.stat().st_size > 128 * 1024**2
+        for f in p.iterdir()
+    ):
+        raise ValueError("invalid bundle member")
+    expected = "".join(f"{digest(p / k)}  {k}\n" for k in sorted(FILES))
+    if (p / "checksums.sha256").read_text() != expected:
+        raise ValueError("checksum mismatch")
+
+    def get(k):
+        return json.loads((p / (k + ".json")).read_text(encoding="utf8"))
+
+    m = get("manifest")
+    env = get("environment")
+    policy = get("policy")
+    v = get("verdict")
+    s = Scenario.read(p / "scenario.yaml")
+    if (
+        m["schema"] != 1
+        or not all(m.get(k) for k in ("commit", "utc", "run"))
+        or s.identity != m["experiment"]
+        or env["env"] != s.env
+        or env["task"] != s.task
+        or env["mujoco"] != metadata.version("mujoco")
+    ):
+        raise ValueError("incompatible manifest")
+    if (
+        s.env == "synthetic"
+        or policy["policy"] != s.policy
+        or not policy.get("reset")
+        or policy["revision"] != env["metadata"].get("revision", "builtin-1")
+        or s.seed != get("seed_manifest")["seed"]
+        or get("perturbations") != s.model_dump(mode="json")["factors"]
+    ):
+        raise ValueError("incompatible configuration")
+    if v["outcome"] not in VALID or not v["category"]:
+        raise ValueError("invalid verdict")
+
+    def arrays(k):
+        file = p / (k + ".npz")
+        with zipfile.ZipFile(file) as z:
+            if sum(i.file_size for i in z.infolist()) > 128 * 1024**2:
+                raise ValueError("oversized payload")
+        with np.load(file, allow_pickle=False) as data:
+            return dict(data)
+
+    a = {**arrays("trajectory"), **arrays("actions")}
+    n = m["steps"]
+    dim = 1 if s.env == "push" else 7
+    if not 0 < n <= s.horizon or not np.array_equal(
+        arrays("initial_state")["state"], a["state"][0]
+    ):
+        raise ValueError("invalid state")
+    if any(
+        len(x) != (n + int(k in ("state", "q")))
+        or x.dtype.kind not in "fiu"
+        or not np.isfinite(x).all()
+        for k, x in a.items()
+    ):
+        raise ValueError("invalid arrays")
+    if (
+        any(a[k].shape != (n, dim) for k in ("applied", "command"))
+        or a["timing"].shape != (n, 2)
+        or a["obs"].shape != (n, 1 if dim == 1 else 8)
+        or a["contacts"].shape != (n,)
+    ):
+        raise ValueError("dimensions")
+    if dim == 1 and (
+        a["q"].shape != (n + 1, 8)
+        or (a["q"][-1, 1] >= 0.22) != (v["outcome"] == "TASK_SUCCESS")
+    ):
+        raise ValueError("goal mismatch")
+    return Episode(s, v["outcome"], v["category"], a, env["metadata"])
