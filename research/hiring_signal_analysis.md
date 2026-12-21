@@ -1,2 +1,5 @@
 # Public job screen
 A [Maven Robotics evaluation posting](https://job-boards.greenhouse.io/mavenrobotics/jobs/5456483008) surfaced in search alongside [Skild integration and test](https://job-boards.greenhouse.io/skildai-careers/jobs/5465556008) and [Apptronik manipulation](https://job-boards.greenhouse.io/apptronik/jobs/6236582004). These are three search leads only. Current availability and requirements were not independently established. A useful portfolio exercise is to explain a missed failure and the controls needed to detect it.
+
+## Follow-up
+See ecosystem.csv for 15 additional role leads. Portions of five Greenhouse pages opened. The others remain title-only. Role-34 motivates measuring simulation fidelity and performance. Roles 28 and 36 motivate validation during robot learning and reliable simulator infrastructure. The practical exercises here are validating a state transition, reproducing a deployment configuration and explaining a discrepancy. These are portfolio suggestions. No current vacancy is asserted.
