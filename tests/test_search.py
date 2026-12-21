@@ -1,5 +1,7 @@
+from hypothesis import given
+from hypothesis import strategies as st
+
 from rollout_delta.search import exhaustive, greedy
-from hypothesis import given, strategies as st
 
 
 @given(st.sets(st.integers(0, 15)))

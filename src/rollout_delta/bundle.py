@@ -1,13 +1,19 @@
 """Version 1 immutable directory bundles. Hashes detect damage, not forgery."""
 
-from pathlib import Path
+import hashlib
+import json
+import subprocess
+import uuid
+import zipfile
 from datetime import datetime, timezone
-import json, hashlib, subprocess, uuid, zipfile
 from importlib import metadata
+from pathlib import Path
+
 import numpy as np
 import yaml
+
+from .engine import VALID, Episode
 from .schema import Scenario
-from .engine import Episode, VALID
 
 FILES = set(
     "manifest.json scenario.yaml policy.json environment.json perturbations.json seed_manifest.json actions.npz initial_state.npz trajectory.npz trajectory.parquet events.jsonl verdict.json reproduction.md environment.lock".split()

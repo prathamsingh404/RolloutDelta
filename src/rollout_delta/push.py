@@ -5,8 +5,8 @@ import time
 import mujoco as mj
 import numpy as np
 
+from .disturb import control, delay, pixels
 from .engine import Episode
-from .disturb import pixels, delay, control
 
 STATE = mj.mjtState.mjSTATE_INTEGRATION
 

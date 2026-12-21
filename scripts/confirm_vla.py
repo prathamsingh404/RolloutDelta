@@ -1,13 +1,16 @@
 """Re-execute recorded stress and test each candidate on fresh seeds."""
 
-import sys, json
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-from rollout_delta.engine import Episode, attempt
-from rollout_delta.schema import Scenario
+
 from rollout_delta.bundle import dump, write
+from rollout_delta.engine import Episode, attempt
 from rollout_delta.replay import replay
 from rollout_delta.robot import unload
+from rollout_delta.schema import Scenario
 
 
 def restore(p):

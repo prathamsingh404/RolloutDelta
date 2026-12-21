@@ -1,6 +1,8 @@
 from itertools import combinations
+
 import numpy as np
-from .engine import attempt, VALID
+
+from .engine import VALID, attempt
 from .oracle import interval
 
 
@@ -73,9 +75,10 @@ def diagnose(s, n=20, worker=attempt):
 
 
 def timeline(path):
-    from .bundle import read
-    from pathlib import Path
     import json
+    from pathlib import Path
+
+    from .bundle import read
 
     ep = read(path)
     events = [

@@ -1,7 +1,8 @@
 import pytest
-from rollout_delta.schema import Scenario
-from rollout_delta.reduce import METHODS, reduce_case
+
 from rollout_delta.engine import Episode
+from rollout_delta.reduce import METHODS, reduce_case
+from rollout_delta.schema import Scenario
 
 
 @pytest.mark.parametrize("method", [*METHODS, "random"])

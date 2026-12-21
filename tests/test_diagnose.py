@@ -1,4 +1,5 @@
 import pytest
+
 from rollout_delta.diagnose import contrasts, diagnose
 from rollout_delta.schema import Scenario
 

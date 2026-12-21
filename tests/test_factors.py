@@ -1,8 +1,9 @@
 import numpy as np
 import pytest
-from rollout_delta.disturb import pixels, language
-from rollout_delta.schema import FACTORS, Scenario, Factor
+
+from rollout_delta.disturb import language, pixels
 from rollout_delta.engine import execute
+from rollout_delta.schema import FACTORS, Factor, Scenario
 
 
 def factor(k, v, **kw):

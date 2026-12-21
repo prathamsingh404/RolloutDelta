@@ -1,7 +1,8 @@
 """Cross-check the logged arrays independently of the high-level runner."""
 
-from pathlib import Path
 import json
+from pathlib import Path
+
 import numpy as np
 
 for file in Path("runs/pilot").glob("*.json"):

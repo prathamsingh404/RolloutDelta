@@ -1,7 +1,9 @@
+import random
+import time
 from dataclasses import asdict
-import time, random
+
 from . import search
-from .engine import Budget, attempt, VALID
+from .engine import VALID, Budget, attempt
 from .oracle import Oracle, Verdict, interval
 
 METHODS = {

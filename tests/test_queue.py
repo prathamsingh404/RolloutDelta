@@ -1,4 +1,7 @@
-import sqlite3, pytest
+import sqlite3
+
+import pytest
+
 from rollout_delta.scheduler import plan, resume, verify
 from rollout_delta.schema import Scenario
 

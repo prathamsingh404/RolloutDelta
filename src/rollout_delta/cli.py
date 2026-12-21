@@ -1,9 +1,13 @@
 """Command line entry point. Output folders are never overwritten."""
 
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
+
 import yaml
-from .schema import Scenario, CAPS, FACTORS, POLICIES
+
+from .schema import CAPS, FACTORS, POLICIES, Scenario
 
 
 def parser():
@@ -87,9 +91,9 @@ def parser():
 
 
 def dispatch(a):
-    from .bundle import read, write, dump
+    from .bundle import dump, read, write
+    from .engine import VALID
     from .scheduler import plan, resume, verify
-    from .engine import execute, VALID
 
     c = a.cmd
     op = getattr(a, "op", None)
@@ -151,11 +155,21 @@ def dispatch(a):
 
         return replay(a.artifact, a.mode, a.remove_perturbation)
     if c == "reduce":
-        from .reduce import reduce_case, Oracle
+        from .reduce import Oracle, reduce_case
 
         ep = read(a.artifact)
         out = Path(a.output)
         out.mkdir(parents=True, exist_ok=False)
+        from .engine import attempt
+
+        witnesses = {}
+
+        def record(s):
+            trial = attempt(s)
+            if s.seed == ep.scenario.seed and trial.category == ep.category:
+                witnesses[s.identity] = trial
+            return trial
+
         result = reduce_case(
             ep.scenario,
             ep.category,
@@ -163,18 +177,22 @@ def dispatch(a):
             a.max_rollouts,
             a.seconds,
             Oracle(a.min_trials, a.max_trials, a.confidence, a.threshold),
+            worker=record,
         )
         dump(out / "result.json", result)
         if result["stop"] in ("execution_error", "cancelled"):
             raise ValueError(result["stop"])
         candidate = Scenario.model_validate(result["reduced"])
+        if candidate.identity in witnesses:
+            parent = json.loads((Path(a.artifact) / "manifest.json").read_text())["run"]
+            write(witnesses[candidate.identity], out / "bundle", parent)
         dump(out / "candidate.json", candidate.model_dump(mode="json"))
         return {k: v for k, v in result.items() if k not in ("trace", "trials")}
     if c == "report":
         from .report import generate
 
         return generate(Path(a.path))
-    from .regression import add, entries, regression, Gates
+    from .regression import Gates, add, entries, regression
 
     if c == "corpus":
         if op == "add":

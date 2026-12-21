@@ -1,15 +1,16 @@
 import pytest
+
 from rollout_delta.bundle import write
 from rollout_delta.engine import execute
-from rollout_delta.schema import Scenario
 from rollout_delta.regression import (
+    Gates,
     add,
+    compare_case,
     entries,
     paired,
-    Gates,
     regression,
-    compare_case,
 )
+from rollout_delta.schema import Scenario
 
 
 def test_decisions():

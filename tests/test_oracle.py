@@ -1,5 +1,6 @@
 import pytest
 from scipy.stats import binom
+
 from rollout_delta.oracle import Oracle, Verdict
 
 
@@ -20,7 +21,7 @@ def test_any_look_union_bound(p):
     total = 0.0
     for n in range(o.low, o.high + 1):
         for k in range(n + 1):
-            l, h = o.decide(k, n, True)[1]
-            if p < l or p > h:
+            lower, h = o.decide(k, n, True)[1]
+            if p < lower or p > h:
                 total += binom.pmf(k, n, p)
     assert total <= 0.05

@@ -1,6 +1,8 @@
-from hypothesis import given, strategies as st
 import pytest
-from rollout_delta.schema import Scenario, Factor
+from hypothesis import given
+from hypothesis import strategies as st
+
+from rollout_delta.schema import Factor, Scenario
 
 
 @given(st.integers(0, 2**32 - 1))

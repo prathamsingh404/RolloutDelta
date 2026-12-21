@@ -1,16 +1,19 @@
 """CPU pilot with a common ceiling and separate confirmation streams."""
 
+import json
+import random
+import time
 from pathlib import Path
-import random, time, json
-from .schema import Scenario, Factor
-from .engine import execute, attempt
+
 from .bundle import dump, write
-from .replay import replay
-from .reduce import reduce_case, METHODS
-from .search import subsets
 from .diagnose import diagnose
-from .regression import add, regression
 from .doctor import doctor
+from .engine import attempt, execute
+from .reduce import METHODS, reduce_case
+from .regression import add, regression
+from .replay import replay
+from .schema import Factor, Scenario
+from .search import subsets
 
 
 def discover(s, method, n):

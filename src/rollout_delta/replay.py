@@ -1,6 +1,7 @@
 import numpy as np
-from .engine import execute
+
 from .bundle import read
+from .engine import execute
 
 
 def compare(a, b, mode, tol=1e-8):

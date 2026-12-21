@@ -9,8 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .disturb import control, delay, language, pixels
 from .engine import Episode, PolicyError
-from .disturb import control, delay, pixels, language
 
 REV = "1611e7bf8e0769ca05e39c7604fdee32a96dd82d"
 

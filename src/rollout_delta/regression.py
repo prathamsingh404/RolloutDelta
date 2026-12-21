@@ -1,13 +1,17 @@
-from pathlib import Path
-import shutil, json, hashlib
+import hashlib
+import json
+import shutil
 import xml.etree.ElementTree as ET
+from pathlib import Path
+
 import numpy as np
+from pydantic import Field
 from scipy.stats import binomtest
-from .bundle import read, dump, digest
-from .engine import attempt, VALID
+
+from .bundle import digest, dump, read
+from .engine import VALID, attempt
 from .oracle import interval
 from .schema import Strict
-from pydantic import Field
 
 
 class Gates(Strict):
@@ -89,11 +93,11 @@ def paired(ref, cand, g):
     lost = sum(a and not b for a, b in zip(ref, cand))
     won = sum(b and not a for a, b in zip(ref, cand))
     conf = 1 - (1 - g.confidence) / 2
-    l, h = interval(lost, n, conf)
+    lower, h = interval(lost, n, conf)
     u, v = interval(won, n, conf)
-    ci = [l - v, h - u]
+    ci = [lower - v, h - u]
     status = "inconclusive"
-    if ci[0] > g.margin or l > g.new_failure:
+    if ci[0] > g.margin or lower > g.new_failure:
         status = "regression"
     elif ci[1] < -g.margin:
         status = "improvement"

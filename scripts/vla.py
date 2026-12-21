@@ -1,8 +1,11 @@
 """Small paired pilot. Write each trajectory before starting the next."""
 
+import json
+import sys
 from pathlib import Path
-import json, sys
+
 import numpy as np
+
 from rollout_delta.engine import attempt
 from rollout_delta.robot import unload
 from rollout_delta.schema import Scenario
