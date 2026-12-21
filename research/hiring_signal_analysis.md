@@ -1,0 +1,2 @@
+# Public job screen
+A [Maven Robotics evaluation posting](https://job-boards.greenhouse.io/mavenrobotics/jobs/5456483008) surfaced in search alongside [Skild integration and test](https://job-boards.greenhouse.io/skildai-careers/jobs/5465556008) and [Apptronik manipulation](https://job-boards.greenhouse.io/apptronik/jobs/6236582004). These are three search leads only. Current availability and requirements were not independently established. A useful portfolio exercise is to explain a missed failure and the controls needed to detect it.

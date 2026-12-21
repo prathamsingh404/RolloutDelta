@@ -1,0 +1,101 @@
+arxiv_id,title,url,depth,date
+2608.01066,"OC-VLA++: Monocular Geometry-Guided Cross-View Consistency for Viewpoint-Robust Robotic Manipulation",https://arxiv.org/abs/2608.01066,TITLE_ONLY,2026-12-21
+2610.16160,"FlowVLA: Enabling World Dynamics Understanding through Pluggable 3D Flow Learning",https://arxiv.org/abs/2610.16160,TITLE_ONLY,2026-12-21
+2508.11117,"Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",https://arxiv.org/abs/2508.11117,TITLE_ONLY,2026-12-21
+2409.12894,"VLATest: Testing and Evaluating Vision-Language-Action Models for Robotic Manipulation",https://arxiv.org/abs/2409.12894,ABSTRACT_REVIEWED,2026-12-21
+2506.19816,"CronusVLA: Towards Efficient and Robust Manipulation via Multi-Frame Vision-Language-Action Modeling",https://arxiv.org/abs/2506.19816,TITLE_ONLY,2026-12-21
+2509.11417,"Enhancing Generalization in Vision-Language-Action Models by Preserving Pretrained Representations",https://arxiv.org/abs/2509.11417,TITLE_ONLY,2026-12-21
+2609.16641,"SAVLA: Symmetry-Aware Vision-Language-Action Models for Robotic Manipulation",https://arxiv.org/abs/2609.16641,TITLE_ONLY,2026-12-21
+2506.01196,"OG-VLA: 3D-Aware Vision Language Action Model via Orthographic Image Generation",https://arxiv.org/abs/2506.01196,TITLE_ONLY,2026-12-21
+2506.09930,"From Intention to Execution: Probing the Generalization Boundaries of Vision-Language-Action Models",https://arxiv.org/abs/2506.09930,TITLE_ONLY,2026-12-21
+2605.27759,"Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models",https://arxiv.org/abs/2605.27759,TITLE_ONLY,2026-12-21
+2608.01573,"Uncovering and Mitigating Positional Blind Spots in Vision-Language-Action Models",https://arxiv.org/abs/2608.01573,TITLE_ONLY,2026-12-21
+2610.16782,"LIBERO-Industry: Benchmarking Robotic Manipulation under Industrial Process Constraints",https://arxiv.org/abs/2610.16782,TITLE_ONLY,2026-12-21
+2610.35730,"SPECOLA: A Tool for Specification Driven Robot Evaluation",https://arxiv.org/abs/2610.35730,ABSTRACT_REVIEWED,2026-12-21
+2609.25562,"IndustrialVLA-Bench: A Traceable Multi-Axis Evaluation of Open Robot Policy Models",https://arxiv.org/abs/2609.25562,ABSTRACT_REVIEWED,2026-12-21
+2609.24350,"LIBERO-VPro: Benchmarking Closed-Loop Visual Robustness of Robotic Foundation Models",https://arxiv.org/abs/2609.24350,TITLE_ONLY,2026-12-21
+2608.13901,"Ontology-Grounded World Models for Failure Diagnosis and Closed-Loop Repair in Physical AI Systems",https://arxiv.org/abs/2608.13901,TITLE_ONLY,2026-12-21
+2607.14698,"Lights, Camera, Malfunction: When Illumination Robustness Leaves VLA Models Blind to Color",https://arxiv.org/abs/2607.14698,TITLE_ONLY,2026-12-21
+2612.16223,"LabFixer: A Policy-Agnostic Execution Framework for Reliable Embodied Manipulation in Biomedical Laboratories",https://arxiv.org/abs/2612.16223,TITLE_ONLY,2026-12-21
+2411.01568,"Addressing Failures in Robotics using Vision-Based Language Models (VLMs) and Behavior Trees (BT)",https://arxiv.org/abs/2411.01568,TITLE_ONLY,2026-12-21
+2510.23121,"Reliable Robotic Task Execution in the Face of Anomalies",https://arxiv.org/abs/2510.23121,TITLE_ONLY,2026-12-21
+2609.24118,"CARE: Experience-Guided Atomic Corrective Execution for Vision-Language-Action Policies",https://arxiv.org/abs/2609.24118,TITLE_ONLY,2026-12-21
+2503.15202,"A Unified Framework for Real-Time Failure Handling in Robotics Using Vision-Language Models, Reactive Planner and Behavior Trees",https://arxiv.org/abs/2503.15202,TITLE_ONLY,2026-12-21
+2512.01946,"Guardian: Detecting Robotic Planning and Execution Errors with Vision-Language Models",https://arxiv.org/abs/2512.01946,TITLE_ONLY,2026-12-21
+2607.27881,"RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real-World Robotic Agents",https://arxiv.org/abs/2607.27881,TITLE_ONLY,2026-12-21
+2408.04735,"Toward a Better Understanding of Probabilistic Delta Debugging",https://arxiv.org/abs/2408.04735,ABSTRACT_REVIEWED,2026-12-21
+2604.17519,"Isolating Recurring Execution-Dependent Abnormal Patterns on NISQ Quantum Devices",https://arxiv.org/abs/2604.17519,TITLE_ONLY,2026-12-21
+2411.19410,"WDD: Weighted Delta Debugging",https://arxiv.org/abs/2411.19410,ABSTRACT_REVIEWED,2026-12-21
+2601.04689,"Extending Delta Debugging Minimization for Spectrum-Based Fault Localization",https://arxiv.org/abs/2601.04689,TITLE_ONLY,2026-12-21
+2104.03637,"Extending Hierarchical Delta Debugging with Hoisting",https://arxiv.org/abs/2104.03637,ABSTRACT_REVIEWED,2026-12-21
+2601.20130,"Real-Time Robot Execution with Masked Action Chunking",https://arxiv.org/abs/2601.20130,TITLE_ONLY,2026-12-21
+2602.14255,"A Latency-Aware Framework for Visuomotor Policy Learning on Industrial Robots",https://arxiv.org/abs/2602.14255,TITLE_ONLY,2026-12-21
+2509.23224,"Leave No Observation Behind: Real-time Correction for VLA Action Chunks",https://arxiv.org/abs/2509.23224,TITLE_ONLY,2026-12-21
+2605.25537,"Action-Prior Denoising for Smooth Real-Time Chunking",https://arxiv.org/abs/2605.25537,TITLE_ONLY,2026-12-21
+2508.13446,"CAST: Counterfactual Labels Improve Instruction Following in Vision-Language-Action Models",https://arxiv.org/abs/2508.13446,TITLE_ONLY,2026-12-21
+2608.22990,"InstructMove: A Text-Indispensable Benchmark for Instruction-Following Manipulation",https://arxiv.org/abs/2608.22990,TITLE_ONLY,2026-12-21
+2606.01600,"RoboTrustBench: Benchmarking the Trustworthiness of Video World Models for Robotic Manipulation",https://arxiv.org/abs/2606.01600,TITLE_ONLY,2026-12-21
+2608.07895,"Auditing Instruction-Trajectory Mismatches in Multimodal Robot Demonstrations",https://arxiv.org/abs/2608.07895,TITLE_ONLY,2026-12-21
+2607.25516,"A Causality-aware Infer-diagnose-refine Framework for Test-time Modality Adaptation in VLA Models",https://arxiv.org/abs/2607.25516,TITLE_ONLY,2026-12-21
+2612.03293,"RCVA: Reality-Consistent Visual Augmentation for Trajectory-Compatible Task Transfer and Instruction Grounding in VLA Models",https://arxiv.org/abs/2612.03293,TITLE_ONLY,2026-12-21
+2011.02559,"Adaptive Stress Testing of Trajectory Predictions in Flight Management Systems",https://arxiv.org/abs/2011.02559,TITLE_ONLY,2026-12-21
+2305.06111,"Joint Falsification and Fidelity Settings Optimization for Validation of Safety-Critical Systems: A Theoretical Analysis",https://arxiv.org/abs/2305.06111,TITLE_ONLY,2026-12-21
+2412.02154,"Failure Probability Estimation for Black-Box Autonomous Systems using State-Dependent Importance Sampling Proposals",https://arxiv.org/abs/2412.02154,TITLE_ONLY,2026-12-21
+2004.06801,"Scalable Autonomous Vehicle Safety Validation through Dynamic Programming and Scene Decomposition",https://arxiv.org/abs/2004.06801,TITLE_ONLY,2026-12-21
+2605.19009,"Adversarial Stress Testing of SPARK Humanoid Safety Filters",https://arxiv.org/abs/2605.19009,TITLE_ONLY,2026-12-21
+2209.09674,"Testing Rare Downstream Safety Violations via Upstream Adaptive Sampling of Perception Error Models",https://arxiv.org/abs/2209.09674,TITLE_ONLY,2026-12-21
+2004.04292,"Adaptive Stress Testing without Domain Heuristics using Go-Explore",https://arxiv.org/abs/2004.04292,TITLE_ONLY,2026-12-21
+2205.04590,"A Verification Framework for Certifying Learning-Based Safety-Critical Aviation Systems",https://arxiv.org/abs/2205.04590,TITLE_ONLY,2026-12-21
+2111.14433,"Testing Robot System Safety by creating Hazardous Human Worker Behavior in Simulation",https://arxiv.org/abs/2111.14433,TITLE_ONLY,2026-12-21
+2004.06805,"Interpretable Safety Validation for Autonomous Vehicles",https://arxiv.org/abs/2004.06805,TITLE_ONLY,2026-12-21
+2611.11123,"HARP-Bench: Benchmarking Robot Manipulation Around Active Humans",https://arxiv.org/abs/2611.11123,TITLE_ONLY,2026-12-21
+2612.13258,"WorldAA: A Unified Framework for World Model Evaluation and Capability Analysis",https://arxiv.org/abs/2612.13258,TITLE_ONLY,2026-12-21
+2601.02078,"Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",https://arxiv.org/abs/2601.02078,TITLE_ONLY,2026-12-21
+2610.41688,"When the Past Shapes Action: Understanding Embodied Memory",https://arxiv.org/abs/2610.41688,TITLE_ONLY,2026-12-21
+2606.04233,"What Are We Actually Benchmarking in Robot Manipulation?",https://arxiv.org/abs/2606.04233,ABSTRACT_REVIEWED,2026-12-21
+2609.27449,"X2Real: an eXtensive simulation benchmark for real-world generalist policies",https://arxiv.org/abs/2609.27449,TITLE_ONLY,2026-12-21
+2305.17803,"Applying and Extending the Delta Debugging Algorithm for Elevator Dispatching Algorithms (Experience Paper)",https://arxiv.org/abs/2305.17803,TITLE_ONLY,2026-12-21
+2601.04293,"A Systematic Mapping Study on the Debugging of Autonomous Driving Systems",https://arxiv.org/abs/2601.04293,TITLE_ONLY,2026-12-21
+2607.00929,"Delta Debugging in the Absence of Test Oracles Through Metamorphic Testing",https://arxiv.org/abs/2607.00929,TITLE_ONLY,2026-12-21
+2609.21223,"SafeStage: Evaluating Safety Before, During, and After Vision-Language-Conditioned Robot Manipulation",https://arxiv.org/abs/2609.21223,TITLE_ONLY,2026-12-21
+2608.17386,"MANIGUARD: A Benchmark and Data Suite for Specification-Grounded Safety Evaluation and Improvement of Robotic Manipulation",https://arxiv.org/abs/2608.17386,TITLE_ONLY,2026-12-21
+2604.23775,"Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",https://arxiv.org/abs/2604.23775,TITLE_ONLY,2026-12-21
+2606.27079,"ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",https://arxiv.org/abs/2606.27079,TITLE_ONLY,2026-12-21
+2606.05952,"Learning of Robot Safety Policies via Adversarial Synthetic Scenarios",https://arxiv.org/abs/2606.05952,TITLE_ONLY,2026-12-21
+2606.31993,"OopsieVerse: A Safety Benchmark with Damage-Aware Simulation for Robot Manipulation",https://arxiv.org/abs/2606.31993,TITLE_ONLY,2026-12-21
+2609.26313,"SafeLoop: Risk-Aware Rollback for Vision-Language-Action Manipulation",https://arxiv.org/abs/2609.26313,TITLE_ONLY,2026-12-21
+2003.11881,"An empirical investigation of the challenges of real-world reinforcement learning",https://arxiv.org/abs/2003.11881,TITLE_ONLY,2026-12-21
+1909.11639,"ROBEL: Robotics Benchmarks for Learning with Low-Cost Robots",https://arxiv.org/abs/1909.11639,TITLE_ONLY,2026-12-21
+2512.22539,"VLA-Arena: An Open-Source Framework for Benchmarking Vision-Language-Action Models",https://arxiv.org/abs/2512.22539,TITLE_ONLY,2026-12-21
+2009.04362,"Integrated Benchmarking and Design for Reproducible and Accessible Evaluation of Robotic Agents",https://arxiv.org/abs/2009.04362,TITLE_ONLY,2026-12-21
+2011.13577,"A survey of benchmarking frameworks for reinforcement learning",https://arxiv.org/abs/2011.13577,TITLE_ONLY,2026-12-21
+2107.03015,"Evaluating the progress of Deep Reinforcement Learning in the real world: aligning domain-agnostic and domain-specific research",https://arxiv.org/abs/2107.03015,TITLE_ONLY,2026-12-21
+2603.04363,"ManipulationNet: An Infrastructure for Benchmarking Real-World Robot Manipulation with Physical Skill Challenges and Embodied Multimodal Reasoning",https://arxiv.org/abs/2603.04363,TITLE_ONLY,2026-12-21
+2612.19197,"Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models",https://arxiv.org/abs/2612.19197,TITLE_ONLY,2026-12-21
+2508.14042,"Train Once, Deploy Anywhere: Realize Data-Efficient Dynamic Object Manipulation",https://arxiv.org/abs/2508.14042,TITLE_ONLY,2026-12-21
+2608.25864,"MA-VLA: Multi-Arm Vision-Language-Action Model for Collaboration and Compositional Generalization",https://arxiv.org/abs/2608.25864,TITLE_ONLY,2026-12-21
+2509.16830,"Factorizing Diffusion Policies for Observation Modality Prioritization",https://arxiv.org/abs/2509.16830,TITLE_ONLY,2026-12-21
+2610.30732,"SmolVLA-MoE: Sparse Mixture-of-Experts for Efficient Multi-Task Robotic Manipulation",https://arxiv.org/abs/2610.30732,TITLE_ONLY,2026-12-21
+2605.28726,"How VLAs Fail Differently: Black-Box Action Monitoring Reveals Architecture-Specific Failure Signatures",https://arxiv.org/abs/2605.28726,ABSTRACT_REVIEWED,2026-12-21
+2604.16677,"SentryVLA: Uncertainty-Guided Action Selection and State Monitoring for Vision-Language-Action Robotic Control",https://arxiv.org/abs/2604.16677,TITLE_ONLY,2026-12-21
+2611.40931,"RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success",https://arxiv.org/abs/2611.40931,ABSTRACT_REVIEWED,2026-12-21
+2506.15157,"Robust Instant Policy: Leveraging Student's t-Regression Model for Robust In-context Imitation Learning of Robot Manipulation",https://arxiv.org/abs/2506.15157,TITLE_ONLY,2026-12-21
+2612.10315,"Behavior-Aligned Embodied Visual Restoration for Vision-Language-Action Models in Smoke-Obscured Environments",https://arxiv.org/abs/2612.10315,TITLE_ONLY,2026-12-21
+2104.11351,"Towards Automated Acceptance testing for industrial robots",https://arxiv.org/abs/2104.11351,TITLE_ONLY,2026-12-21
+2610.32855,"Regularised RL improves sim-to-real transfer",https://arxiv.org/abs/2610.32855,TITLE_ONLY,2026-12-21
+2604.10055,"STRONG-VLA: Decoupled Robustness Learning for Vision–Language–Action Models under Multimodal Perturbations",https://arxiv.org/abs/2604.10055,TITLE_ONLY,2026-12-21
+2610.32971,"RobustRLlib: A Unified Library and Benchmark for Robust Reinforcement Learning Algorithms",https://arxiv.org/abs/2610.32971,TITLE_ONLY,2026-12-21
+2407.00278,"PerAct2: Benchmarking and Learning for Robotic Bimanual Manipulation Tasks",https://arxiv.org/abs/2407.00278,TITLE_ONLY,2026-12-21
+2510.07077,"Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications",https://arxiv.org/abs/2510.07077,TITLE_ONLY,2026-12-21
+2604.04974,"From Video to Control: A Survey of Learning Manipulation Interfaces from Temporal Visual Data",https://arxiv.org/abs/2604.04974,TITLE_ONLY,2026-12-21
+2601.02295,"CycleVLA: Proactive Self-Correcting Vision-Language-Action Models via Subtask Backtracking and Minimum Bayes Risk Decoding",https://arxiv.org/abs/2601.02295,TITLE_ONLY,2026-12-21
+2611.28346,"Defending Vision-Language-Action Models against Transferable Attacks via Visual-Proprioceptive Consistency",https://arxiv.org/abs/2611.28346,TITLE_ONLY,2026-12-21
+2511.05936,"10 Open Challenges Steering the Future of Vision-Language-Action Models",https://arxiv.org/abs/2511.05936,TITLE_ONLY,2026-12-21
+2604.15395,"Foundation Models in Robotics: A Comprehensive Review of Methods, Models, Datasets, Challenges and Future Research Directions",https://arxiv.org/abs/2604.15395,TITLE_ONLY,2026-12-21
+2505.12224,"RoboFAC: A Comprehensive Framework for Robotic Failure Analysis and Correction",https://arxiv.org/abs/2505.12224,ABSTRACT_REVIEWED,2026-12-21
+1906.09712,"Sequential estimation of quantiles with applications to A/B-testing and best-arm identification",https://arxiv.org/abs/1906.09712,TITLE_ONLY,2026-12-21
+2109.05047,"PAC Mode Estimation using PPR Martingale Confidence Sequences",https://arxiv.org/abs/2109.05047,TITLE_ONLY,2026-12-21
+2510.22688,"Stopping Rules for Monte Carlo Methods: A Review",https://arxiv.org/abs/2510.22688,TITLE_ONLY,2026-12-21
+2405.05439,"How Generalizable Is My Behavior Cloning Policy? A Statistical Approach to Trustworthy Performance Evaluation",https://arxiv.org/abs/2405.05439,ABSTRACT_REVIEWED,2026-12-21
+1007.4278,"Sequential Tests of Statistical Hypotheses with Confidence Limits",https://arxiv.org/abs/1007.4278,TITLE_ONLY,2026-12-21
+1711.06912,"Optimal Stopping for Interval Estimation in Bernoulli Trials",https://arxiv.org/abs/1711.06912,ABSTRACT_REVIEWED,2026-12-21
