@@ -1,4 +1,4 @@
-"""Optional CUDA adapter for one pinned LIBERO policy."""
+"""Optional CUDA adapter for two pinned LIBERO checkpoints."""
 
 import gc
 import hashlib
@@ -12,11 +12,12 @@ import numpy as np
 from .disturb import control, delay, language, pixels
 from .engine import Episode, PolicyError
 
+PLUS_REV = "bb424c8a430f483a7e9aafb24a1a47f5c951eae5"
 REV = "1611e7bf8e0769ca05e39c7604fdee32a96dd82d"
 
 
 @lru_cache(maxsize=1)
-def load():
+def load(plus=False):
     import torch
     from lerobot.configs.policies import PreTrainedConfig
     from lerobot.policies.factory import make_pre_post_processors
@@ -35,10 +36,23 @@ def load():
         "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
         "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
     }
+    if plus:
+        root = Path(".plusweights")
+        expected = {
+            "config.json": "115fd566c7c30af3e0339b16d0ff39d4daca51a5ba28fec4d4fb874ac4d1b6d5",
+            "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+            "policy_preprocessor.json": "e8b34ecae72c87dc8c31961d70d95e59b3f4a6ff4e392a4e00dc87a75398d736",
+            "policy_preprocessor_step_5_normalizer_processor.safetensors": "baff19e7eecb335520501039c8740b191c5f2aa84552df1a9c59ee4cbf29e63a",
+            "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "baff19e7eecb335520501039c8740b191c5f2aa84552df1a9c59ee4cbf29e63a",
+            "model.safetensors": "a67a056ab0761afa5f5efef8edd45065cef4494735231b7eeeb8328e71fcfb72",
+        }
     digests = {k: digest(root / k) for k in expected}
     if digests != expected:
         raise PolicyError("checkpoint or normalization mismatch")
     cfg = PreTrainedConfig.from_pretrained(root)
+    if plus:
+        assert cfg.n_action_steps == 50
+        cfg.n_action_steps = 10
     cfg.vlm_model_name = str(Path(".processor").resolve())
     cfg.load_vlm_weights = False
     model = SmolVLAPolicy.from_pretrained(root, config=cfg, strict=True).eval()
@@ -94,9 +108,10 @@ def libero(s, actions=None):
         get_libero_path,
     )
 
+    plus = s.policy == "smolvla_plus"
     if actions is None:
         try:
-            model, pre, post, digests = load()
+            model, pre, post, digests = load(plus)
             model.reset()
             if any(len(q) for q in model._queues.values()):
                 raise PolicyError("stale policy queue")
@@ -160,7 +175,12 @@ def libero(s, actions=None):
             delayed = delay(observations, s, i, "observation").copy()
             for j, k in enumerate(("agentview_image", "robot0_eye_in_hand_image")):
                 delayed[k] = pixels(delayed[k], s, i, j)
-            obs = prepare(delayed, s.policy == "smolvla_contiguous")
+            obs = prepare(delayed, plus or s.policy == "smolvla_contiguous")
+            if plus:
+                for src, dst in [("image", "front"), ("image2", "wrist")]:
+                    obs["observation.images." + dst] = obs.pop(
+                        "observation.images." + src
+                    )
             images.append(
                 list(
                     hashlib.sha256(
@@ -236,8 +256,11 @@ def libero(s, actions=None):
                 replan=10,
                 action="relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
                 precision="fp32",
-                checkpoint="lerobot/smolvla_libero",
-                revision=REV,
+                checkpoint="lerobot/smolvla_libero_plus"
+                if plus
+                else "lerobot/smolvla_libero",
+                native_replan=50 if plus else 10,
+                revision=PLUS_REV if plus else REV,
                 digests=digests,
                 allocated=torch.cuda.max_memory_allocated(),
                 reserved=torch.cuda.max_memory_reserved(),

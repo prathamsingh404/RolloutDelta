@@ -89,9 +89,11 @@ def replay(path, mode="closed-loop", remove=None):
             raise ValueError("missing factor")
         s = s.change(factors=[f for f in s.factors if f.kind != remove])
     if s.env == "libero_spatial":
-        from .robot import REV
+        from .robot import PLUS_REV, REV
 
-        if a.info["revision"] != REV:
+        if a.info["revision"] != (
+            PLUS_REV if a.scenario.policy == "smolvla_plus" else REV
+        ):
             return dict(status="unsupported")
     b = execute(
         s,

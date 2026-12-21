@@ -11,7 +11,7 @@ from scipy.stats import binomtest
 from .bundle import digest, dump, read
 from .engine import VALID, attempt
 from .oracle import interval
-from .schema import Strict
+from .schema import Scenario, Strict
 
 
 class Gates(Strict):
@@ -47,7 +47,7 @@ def add(root, path, tags=(), reduction=None, replay_status=None):
     stats = next(
         (x for x in (reduction or {}).get("trace", []) if x["stage"] == "reduced"), None
     )
-    if stats and reduction["reduced"] != s.model_dump(mode="json"):
+    if stats and Scenario.model_validate(reduction["reduced"]) != s:
         raise ValueError("reduction mismatch")
     dump(
         dst / "entry.json",
@@ -75,11 +75,9 @@ def entries(root, query=""):
     out = []
     for f in sorted(Path(root).glob("*/entry.json")):
         r = json.loads(f.read_text())
-        if (
-            r["id"] != f.parent.name
-            or read(f.parent / "bundle").scenario.model_dump(mode="json")
-            != r["scenario"]
-        ):
+        if r["id"] != f.parent.name or read(
+            f.parent / "bundle"
+        ).scenario != Scenario.model_validate(r["scenario"]):
             raise ValueError("corpus mismatch")
         if query.casefold() in json.dumps(r).casefold():
             out.append(r)
