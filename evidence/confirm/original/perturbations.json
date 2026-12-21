@@ -1,0 +1,26 @@
+[
+  {
+    "duration": null,
+    "kind": "brightness",
+    "requires": [],
+    "start": 0,
+    "unit": "fraction",
+    "value": -0.45
+  },
+  {
+    "duration": null,
+    "kind": "observation_delay",
+    "requires": [],
+    "start": 0,
+    "unit": "steps",
+    "value": 8.0
+  },
+  {
+    "duration": null,
+    "kind": "occlusion",
+    "requires": [],
+    "start": 0,
+    "unit": "fraction",
+    "value": 0.35
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "policy": "smolvla",
+  "queue_snapshot": null,
+  "reset": "fresh episode",
+  "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d"
+}

@@ -1,0 +1,12 @@
+env: libero_spatial
+factors:
+- duration: null
+  kind: observation_delay
+  requires: []
+  start: 0
+  unit: steps
+  value: 8.0
+horizon: 220
+policy: smolvla
+seed: 4
+task: 0

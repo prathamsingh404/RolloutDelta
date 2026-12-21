@@ -1,0 +1,413 @@
+{
+  "candidates": [
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "success",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "a6d6010821dcc9f834e8f72af40841f0611a36f72532d36509684cb57b8d6800",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_SUCCESS",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3491008512,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 112.46782099999837,
+      "steps": 74,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "success",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "552d0037a4066df2294ac069b9a67e490aed738093f45b0b0a8a497aedd766ed",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_SUCCESS",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3533516800,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "brightness",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": -0.45
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 15.048666800001229,
+      "steps": 72,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "timeout",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "6933ff75b1e00c15fa0a486c80f946f5cb29be272c4fe7c1e43df4e01680a635",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_TIMEOUT",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3561566208,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "brightness",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": -0.45
+          },
+          {
+            "duration": null,
+            "kind": "observation_delay",
+            "requires": [],
+            "start": 0,
+            "unit": "steps",
+            "value": 8.0
+          },
+          {
+            "duration": null,
+            "kind": "occlusion",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": 0.35
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 37.13350029999856,
+      "steps": 220,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "timeout",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "baf5fd7d7a1fc85e32c195fd30f9c1f57a43b739dd8bb93d62e35244ce1cd6c5",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_TIMEOUT",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3680722944,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "observation_delay",
+            "requires": [],
+            "start": 0,
+            "unit": "steps",
+            "value": 8.0
+          },
+          {
+            "duration": null,
+            "kind": "occlusion",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": 0.35
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 36.35426480000024,
+      "steps": 220,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "timeout",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "48c1b2f92baf26ccd7ad88ae874dd8b8568dceb8049405037ba3eb4a94f5f98d",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_TIMEOUT",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3690258432,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "observation_delay",
+            "requires": [],
+            "start": 0,
+            "unit": "steps",
+            "value": 8.0
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 34.07048150000264,
+      "steps": 220,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "timeout",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "b320fa9a56a822b1775545d5a7101f6e2d6d1f133e534c6e2a8d743752d54773",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_TIMEOUT",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3574923264,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "occlusion",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": 0.35
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 38.58127479999894,
+      "steps": 220,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "timeout",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "0b408304dded5d205f92a54db06ff6977722f484c7d2c5273bc783457b1c210b",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_TIMEOUT",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3695226880,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "brightness",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": -0.45
+          },
+          {
+            "duration": null,
+            "kind": "observation_delay",
+            "requires": [],
+            "start": 0,
+            "unit": "steps",
+            "value": 8.0
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 39.75522190000265,
+      "steps": 220,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+      "allocated": 1271506432,
+      "category": "success",
+      "checkpoint": "lerobot/smolvla_libero",
+      "chunk": 50,
+      "control_hz": 20,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "digests": {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+      },
+      "identity": "6d9187edb4203c9d16aaceb9d9d729069de03c02be1970e039534dda8eb011bc",
+      "initial_index": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "outcome": "TASK_SUCCESS",
+      "physics_hz": 500.0,
+      "precision": "fp32",
+      "replan": 10,
+      "reserved": 1323302912,
+      "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+      "rss": 3664424960,
+      "scenario": {
+        "env": "libero_spatial",
+        "factors": [
+          {
+            "duration": null,
+            "kind": "brightness",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": -0.45
+          },
+          {
+            "duration": null,
+            "kind": "occlusion",
+            "requires": [],
+            "start": 0,
+            "unit": "fraction",
+            "value": 0.35
+          }
+        ],
+        "horizon": 220,
+        "policy": "smolvla",
+        "seed": 4,
+        "task": 0
+      },
+      "seconds": 20.24189519999709,
+      "steps": 104,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    }
+  ],
+  "method": "finite enumeration on seed 4",
+  "selected": "48c1b2f92baf26ccd7ad88ae874dd8b8568dceb8049405037ba3eb4a94f5f98d"
+}
