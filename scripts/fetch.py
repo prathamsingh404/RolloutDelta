@@ -1,5 +1,8 @@
 """Fetch data files only. No executable model code."""
 
+import sys
+from pathlib import Path
+
 from huggingface_hub import snapshot_download
 
 snapshot_download(
@@ -15,8 +18,6 @@ snapshot_download(
     local_dir=".processor",
 )
 
-import sys
-from pathlib import Path
 
 snapshot_download(
     "lerobot/libero-assets",

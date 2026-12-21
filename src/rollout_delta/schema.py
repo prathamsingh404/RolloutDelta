@@ -74,10 +74,10 @@ class Factor(Strict):
     def check(self):
         if self.kind not in FACTORS:
             raise ValueError("unknown intervention")
-        u, l, h, g = FACTORS[self.kind]
+        u, lower, h, g = FACTORS[self.kind]
         if (
             self.unit != u
-            or not l <= self.value <= h
+            or not lower <= self.value <= h
             or (u in ("steps", "variant") and not self.value.is_integer())
         ):
             raise ValueError("wrong units or magnitude")
