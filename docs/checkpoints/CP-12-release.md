@@ -1,0 +1,1 @@
+See VERIFICATION_REPORT.md and docs/audits. Wheel and sdist built with uv. A separate environment with CPU dependencies reproduced the failure exactly. Host-specific CUDA setup and separately downloaded data remain required. No stable or public package release.
