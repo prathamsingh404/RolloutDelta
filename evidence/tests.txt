@@ -1,0 +1,28 @@
+...........................................................              [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.11.16-final-0 _______________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+src\rollout_delta\__init__.py         2      0   100%
+src\rollout_delta\__main__.py         2      2     0%   1-3
+src\rollout_delta\bench.py           66     45    32%   25-28, 33-89
+src\rollout_delta\bundle.py         109     16    85%   33-34, 52, 149, 181, 187, 197, 204, 211, 216, 220, 224, 226, 230, 232, 243
+src\rollout_delta\cli.py            155     15    90%   101-103, 126-129, 138, 141, 151, 184, 192-194, 200, 203, 210, 237
+src\rollout_delta\diagnose.py        42      2    95%   13, 25
+src\rollout_delta\disturb.py         23      0   100%
+src\rollout_delta\doctor.py          30     21    30%   14-70
+src\rollout_delta\engine.py          63      3    95%   98-100, 105
+src\rollout_delta\oracle.py          29      2    93%   16, 37
+src\rollout_delta\push.py            62      7    89%   48, 60-61, 73, 78, 86, 98
+src\rollout_delta\reduce.py         106     17    84%   39, 42, 63-72, 83-85, 153-155, 167-170, 173, 175
+src\rollout_delta\regression.py     109      5    95%   31, 51, 83, 140, 163
+src\rollout_delta\replay.py          45      6    87%   86, 89, 92-95, 109
+src\rollout_delta\report.py          90     90     0%   3-192
+src\rollout_delta\robot.py          119    104    13%   20-52, 56-60, 64-85, 89-238
+src\rollout_delta\scheduler.py       78      5    94%   47, 62, 116, 119, 122
+src\rollout_delta\schema.py          59      2    97%   76, 85
+src\rollout_delta\search.py          61      4    93%   15, 48, 67, 77
+---------------------------------------------------------------
+TOTAL                              1250    346    72%
+59 passed in 36.51s
