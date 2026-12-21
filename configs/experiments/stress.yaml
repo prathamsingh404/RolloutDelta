@@ -1,0 +1,9 @@
+env: push
+policy: servo
+seed: 4
+factors:
+  - {kind: position, value: 0.02, unit: m}
+  - {kind: friction, value: 0.25, unit: fraction}
+  - {kind: mass, value: 0.2, unit: fraction}
+  - {kind: action_delay, value: 18, unit: steps}
+  - {kind: gain, value: -0.25, unit: fraction}

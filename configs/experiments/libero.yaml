@@ -1,0 +1,5 @@
+env: libero_spatial
+task: 0
+policy: smolvla
+horizon: 220
+seed: 4
