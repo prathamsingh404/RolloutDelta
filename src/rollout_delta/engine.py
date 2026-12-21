@@ -91,7 +91,14 @@ def execute(s: Scenario, *, render=False, actions=None, initial=None) -> Episode
     else:
         from .robot import libero
 
-        ep = libero(s, actions)
+        try:
+            ep = libero(s, actions)
+        except Exception as exc:
+            if "out of memory" in str(exc).lower():
+                from .robot import unload
+
+                unload()
+            raise
     if ep.outcome not in VALID or any(
         not np.isfinite(x).all() for x in ep.arrays.values()
     ):

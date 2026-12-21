@@ -214,4 +214,31 @@ def read(path):
         or (a["q"][-1, 1] >= 0.22) != (v["outcome"] == "TASK_SUCCESS")
     ):
         raise ValueError("goal mismatch")
+    if n != env["metadata"]["steps"] or (
+        v["outcome"] == "TASK_TIMEOUT" and n != s.horizon
+    ):
+        raise ValueError("termination length")
+    if (v["category"] == "success") != (v["outcome"] == "TASK_SUCCESS") or (
+        v["category"] == "timeout"
+    ) != (v["outcome"] == "TASK_TIMEOUT"):
+        raise ValueError("category mismatch")
+    if np.max(abs(a["applied"])) > (0.5 if dim == 1 else 1) or np.min(a["timing"]) < 0:
+        raise ValueError("unsafe action or timing")
+    if dim == 7 and (
+        a["image_hash"].shape != (n, 32) or not env["metadata"].get("digests")
+    ):
+        raise ValueError("missing image or policy provenance")
+    if dim == 1 and (a["q"][:-1, 1] >= 0.22).any():
+        raise ValueError("goal already satisfied")
+    events = [json.loads(x) for x in (p / "events.jsonl").read_text().splitlines()]
+    if len(events) != n or any(
+        row["step"] != i
+        or row["terminal"] != (v["outcome"] if i == n - 1 else None)
+        or row["applied"] != a["applied"][i].tolist()
+        or row["command"] != a["command"][i].tolist()
+        or row["observation"] != a["obs"][i].tolist()
+        or row["contacts"] != int(a["contacts"][i])
+        for i, row in enumerate(events)
+    ):
+        raise ValueError("event mismatch")
     return Episode(s, v["outcome"], v["category"], a, env["metadata"])

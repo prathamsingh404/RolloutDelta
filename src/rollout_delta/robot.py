@@ -25,16 +25,19 @@ def load():
     if not torch.cuda.is_available():
         raise PolicyError("CUDA required")
     root = Path(".weights")
-    digests = {
-        p.name: hashlib.file_digest(p.open("rb"), "sha256").hexdigest()
-        for p in root.iterdir()
-        if p.is_file()
+    from .bundle import digest
+
+    expected = {
+        "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+        "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+        "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+        "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
     }
-    if (
-        digests["model.safetensors"]
-        != "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8"
-    ):
-        raise PolicyError("checkpoint mismatch")
+    digests = {k: digest(root / k) for k in expected}
+    if digests != expected:
+        raise PolicyError("checkpoint or normalization mismatch")
     cfg = PreTrainedConfig.from_pretrained(root)
     cfg.vlm_model_name = str(Path(".processor").resolve())
     cfg.load_vlm_weights = False
