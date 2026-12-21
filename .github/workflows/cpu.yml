@@ -1,0 +1,25 @@
+name: CPU verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -c requirements.lock ".[dev]"
+      - run: ruff check src tests scripts
+      - run: python -m pytest -q --junitxml=cpu.xml
+      - run: rollout-delta replay --artifact evidence/bench/reduced --mode closed-loop
+      - run: rollout-delta regression run --corpus evidence/bench/corpus --reference configs/policies/reference.yaml --candidate configs/policies/reference.yaml --output runs/check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit
+          path: |
+            cpu.xml
+            runs/check/junit.xml

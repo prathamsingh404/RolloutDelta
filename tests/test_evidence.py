@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
+
 from rollout_delta.bundle import read
-from rollout_delta.replay import replay
 from rollout_delta.regression import entries
+from rollout_delta.replay import replay
 
 
 def test_published():
@@ -22,6 +23,7 @@ def test_published():
 
 def test_vla_data():
     import numpy as np
+
     from rollout_delta.schema import Scenario
 
     for i in range(15):

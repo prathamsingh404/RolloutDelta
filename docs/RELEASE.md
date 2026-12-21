@@ -1,0 +1,4 @@
+# Release boundary
+Original code uses MIT. LeRobot 0.4.4 uses Apache-2.0, hf-libero 0.1.6 and robosuite 1.4.0 carry MIT notices. See local installed distribution notices and research/upstream_compatibility.md. No model files, simulator assets or modified third-party packages are shipped. Check their independent conditions before use. No full transitive license review or vulnerability clearance is implied.
+
+Run the CPU workflow locally and test a built wheel in isolation. Validate both bundles and review the report against raw traces. An optional self-hosted GPU workflow should run scripts/vla.py in a preprovisioned isolated environment after changes to weights, preprocessing, precision, simulator, control rate or assets. Never expose such a runner to untrusted pull requests. Check device and seed provenance before comparing outcomes. No package publication is part of this repository delivery.

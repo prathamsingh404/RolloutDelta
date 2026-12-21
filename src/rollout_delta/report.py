@@ -1,11 +1,13 @@
 """Regenerate small multiples and pointwise intervals from the CPU pilot."""
 
-from collections import Counter
 import json
+from collections import Counter
+
 import numpy as np
-from .oracle import interval
-from .engine import OUTCOMES
+
 from .bundle import dump, read
+from .engine import OUTCOMES
+from .oracle import interval
 from .reduce import METHODS
 
 
