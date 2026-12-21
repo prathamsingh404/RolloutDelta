@@ -60,7 +60,7 @@ def unload():
     torch.cuda.empty_cache()
 
 
-def prepare(raw):
+def prepare(raw, contiguous=False):
     import torch
     from lerobot.processor.env_processor import LiberoProcessorStep
 
@@ -80,6 +80,8 @@ def prepare(raw):
         ("image", "image2"), ("agentview_image", "robot0_eye_in_hand_image")
     ):
         obs["observation.images." + k] = batch(raw[c]).permute(0, 3, 1, 2) / 255
+        if contiguous:
+            obs["observation.images." + k] = obs["observation.images." + k].contiguous()
     return LiberoProcessorStep()._process_observation(obs)
 
 
@@ -154,7 +156,7 @@ def libero(s, actions=None):
             delayed = delay(observations, s, i, "observation").copy()
             for j, k in enumerate(("agentview_image", "robot0_eye_in_hand_image")):
                 delayed[k] = pixels(delayed[k], s, i, j)
-            obs = prepare(delayed)
+            obs = prepare(delayed, s.policy == "smolvla_contiguous")
             images.append(
                 list(
                     hashlib.sha256(

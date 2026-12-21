@@ -1,0 +1,2 @@
+# Project state
+Phases 0–12 have prototype outputs. Read docs/CHECKPOINTS.md for actual gate status. CPU and GPU runs are under evidence, with raw unsuccessful outcomes retained. The main open research issue is whether smaller VLA failures survive enough new initial states and seeds. Next, pre-register more starts and a second qualified revision. Use VERIFICATION_REPORT.md for commands and known failure paths.

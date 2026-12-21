@@ -53,7 +53,7 @@ CAPS = {
 }
 POLICIES = {
     "push": ["servo", "slow"],
-    "libero_spatial": ["smolvla"],
+    "libero_spatial": ["smolvla", "smolvla_contiguous"],
     "synthetic": ["and", "nonmonotone", "flaky", "single"],
 }
 
