@@ -1,0 +1,1 @@
+Scope accepted for prototype only. See research/literature_review.md and competitive_landscape.md. Coverage falls short of aspirational breadth. Refresh installed code before trusting HEAD. No novelty claim.

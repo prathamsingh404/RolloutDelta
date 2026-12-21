@@ -1,0 +1,4 @@
+hypotheses:
+  - {id: H1, question: RQ1, statement: "Statistical reduction can retain failure with fewer factors", baseline: original, primary_metric: retained_count, status: untested}
+  - {id: H2, question: RQ1, statement: "More cases confirmed per equal cap", baseline: repeated, primary_metric: confirmed_count, status: untested}
+  - {id: H3, question: RQ3, statement: "Some pairs depart from additivity", baseline: additive, primary_metric: interaction, status: untested}

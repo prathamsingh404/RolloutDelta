@@ -1,0 +1,32 @@
+source_id,title,verified_findings,technical_relevance,limitations
+S001,mhussainahmad/gauntlet,replay_one validates overrides and recovers master_seed,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S002,allenai/vla-evaluation-harness,BenchmarkCommon exposes action and observation specs,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S003,Lifelong-Robot-Learning/LIBERO,ControlEnv exposes check_success and sim state,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S004,sylvestf/LIBERO-plus,Benchmark registers named tasks,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S005,huggingface/lerobot,LiberoEnv has initial-state loading and observation mapping,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S006,google-deepmind/mujoco,Rollout exposes thread configuration,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S007,ARISE-Initiative/robosuite,DataCollectionWrapper hooks reset and step,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S008,Farama-Foundation/Metaworld,Policy accepts array observations,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S009,openvla/openvla,LIBERO helpers resize images and convert quaternions,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S010,Physical-Intelligence/openpi,BasePolicy separates infer and reset,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S011,RoboTwin-Platform/RoboTwin,Base_Task exposes stability and success checks,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S012,haosulab/ManiSkill,BaseEnv exposes gpu_sim_enabled,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S013,isaac-sim/IsaacLab,DirectRLEnv separates physics_dt and step_dt,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S014,tonyzhaozh/act,ACTPolicy accepts qpos and image,Check adapter boundaries before reuse,Only listed section reviewed. No performance replication.
+S015,Delta Debugging for Cyber-Physical Systems with Flaky Test Executions,Repeated acceptance compares cluster frequency and characteristics,Use explicit categories and probability bounds instead,Only listed section reviewed. No performance replication.
+S016,LIBERO-MOR,Matched task-seed grid across intervention strengths,Pair controls,Only listed section reviewed. No performance replication.
+S017,LIBERO-Plus,Includes camera and layout interventions,Reuse existing tasks where compatible,Only listed section reviewed. No performance replication.
+S018,When Vision Overrides Language,Instruction changes can require different objects,Reject semantic swaps,Only listed section reviewed. No performance replication.
+S019,When Instructions Retrieve Trajectories,Examines instruction-action binding,Separate paraphrase from task change,Only listed section reviewed. No performance replication.
+S020,Taming VLAs under Robot Execution Errors,Studies command and execution mismatch,Record both streams,Only listed section reviewed. No performance replication.
+S021,LIBERO-RIG,Includes hardware and rate changes,Fix control rate,Only listed section reviewed. No performance replication.
+S022,WorldFailBench,Discusses generated evaluation environments,Prefer physical simulator,Only listed section reviewed. No performance replication.
+S023,ROBOGATE,Two-stage sampling targets boundaries,Do not rely on historical comparisons,Only listed section reviewed. No performance replication.
+S024,SmolVLA,Adapts vision-language models for robotics,Test actual checkpoint,Only listed section reviewed. No performance replication.
+S025,Time-uniform nonparametric nonasymptotic confidence sequences,Time-uniform coverage differs from fixed-time coverage,Use finite-look correction,Only listed section reviewed. No performance replication.
+S026,Simplifying and Isolating Failure-Inducing Input,Simplifies a failing test,Baseline,Only listed section reviewed. No performance replication.
+S027,The Debugging Book,Refines chunk granularity,Test complements,Only listed section reviewed. No performance replication.
+S028,RoboGate correction,Learned comparison withdrawn after harness concerns,Require initial false predicate,Only listed section reviewed. No performance replication.
+S029,Computation,Integration state includes warmstarts,Capture full integration vector,Only listed section reviewed. No performance replication.
+S030,SmolVLA LIBERO,Two image inputs and eight state values,Use shipped processors,Only listed section reviewed. No performance replication.
+S031,Gauntlet,Advertises checkpoint bisection and paired comparisons,Distinguish factor elimination,Only listed section reviewed. No performance replication.

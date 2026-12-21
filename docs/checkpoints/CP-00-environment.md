@@ -1,0 +1,1 @@
+Python 3.11.16 installed via uv. Empty remote checked with ls-remote. Windows Ryzen 7 260, 24474716 KiB visible RAM, RTX 5050 Laptop 8151 MiB, driver 621.40, D free 281553670144 bytes. Docker missing and Ubuntu WSL VHD missing. Native path selected. Editable install and pytest -q passed one smoke test.
