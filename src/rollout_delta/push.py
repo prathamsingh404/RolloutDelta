@@ -1,8 +1,10 @@
 """Slider pushing a free block along world X. SI units."""
 
 import time
-import numpy as np
+
 import mujoco as mj
+import numpy as np
+
 from .engine import Episode
 
 STATE = mj.mjtState.mjSTATE_INTEGRATION

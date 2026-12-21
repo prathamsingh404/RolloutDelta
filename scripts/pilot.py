@@ -1,10 +1,13 @@
 """Offline checkpoint qualification with uncaught errors for debugging."""
 
-import json, sys
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-from rollout_delta.schema import Scenario
+
 from rollout_delta.engine import execute
+from rollout_delta.schema import Scenario
 
 s = Scenario.read("configs/experiments/libero.yaml")
 out = Path("runs/pilot")

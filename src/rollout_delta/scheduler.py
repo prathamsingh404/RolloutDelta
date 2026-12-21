@@ -1,8 +1,13 @@
 """Single-owner local queue. No exactly-once claim."""
 
-import sqlite3, time, json, contextlib, platform
+import contextlib
+import json
+import platform
+import sqlite3
+import time
 from pathlib import Path
-from .engine import attempt, VALID
+
+from .engine import VALID, attempt
 from .schema import Scenario
 
 PROFILES = {"smoke": (4, 300), "laptop": (200, 7200), "research": (2000, 86400)}
@@ -35,7 +40,7 @@ def plan(root, jobs, profile="smoke", limit=None, seconds=None):
 
 
 def resume(root, worker=attempt):
-    from .bundle import write, read
+    from .bundle import read, write
 
     root = Path(root)
     if not (root / "jobs.sqlite").is_file():

@@ -1,9 +1,14 @@
 """Optional CUDA adapter for one pinned LIBERO policy."""
 
-import gc, random, time, hashlib, json
-from pathlib import Path
+import gc
+import hashlib
+import random
+import time
 from functools import lru_cache
+from pathlib import Path
+
 import numpy as np
+
 from .engine import Episode, PolicyError
 
 REV = "1611e7bf8e0769ca05e39c7604fdee32a96dd82d"
@@ -12,9 +17,9 @@ REV = "1611e7bf8e0769ca05e39c7604fdee32a96dd82d"
 @lru_cache(maxsize=1)
 def load():
     import torch
-    from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
-    from lerobot.policies.smolvla.configuration_smolvla import SmolVLAConfig
+    from lerobot.configs.policies import PreTrainedConfig
     from lerobot.policies.factory import make_pre_post_processors
+    from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
 
     if not torch.cuda.is_available():
         raise PolicyError("CUDA required")
@@ -29,7 +34,7 @@ def load():
         != "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8"
     ):
         raise PolicyError("checkpoint mismatch")
-    cfg = SmolVLAConfig.from_pretrained(root)
+    cfg = PreTrainedConfig.from_pretrained(root)
     cfg.vlm_model_name = str(Path(".processor").resolve())
     cfg.load_vlm_weights = False
     model = SmolVLAPolicy.from_pretrained(root, config=cfg, strict=True).eval()

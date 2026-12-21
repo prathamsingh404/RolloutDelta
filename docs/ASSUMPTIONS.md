@@ -1,0 +1,2 @@
+# Assumptions
+Use an isolated Python 3.11 virtual environment. Run a single owner per experiment directory. Treat a wall deadline as a limit on new starts. Treat local files and sparse model caches as mutable and verify their digests. A seed defines the initial random stream, not cross-driver reproducibility. The benchmark samples a particular protocol, not physical safety. A timeout says nothing about which subsystem caused it.

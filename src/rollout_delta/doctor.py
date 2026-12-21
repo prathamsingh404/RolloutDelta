@@ -1,6 +1,12 @@
-import os, shutil, platform, subprocess, sys
+import os
+import platform
+import shutil
+import subprocess
+import sys
 from importlib import metadata
+
 import psutil
+
 from .schema import CAPS, Scenario
 
 

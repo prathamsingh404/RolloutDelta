@@ -1,9 +1,12 @@
 from __future__ import annotations
-from dataclasses import dataclass, field
+
 import time
+from dataclasses import dataclass, field
 from typing import Protocol
+
 import numpy as np
 import psutil
+
 from .schema import Scenario
 
 OUTCOMES = (

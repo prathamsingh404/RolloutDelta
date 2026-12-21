@@ -1,4 +1,5 @@
 import numpy as np
+
 from rollout_delta.engine import execute
 from rollout_delta.schema import Scenario
 

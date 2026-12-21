@@ -14,3 +14,19 @@ snapshot_download(
     allow_patterns=["*.json", "*.txt"],
     local_dir=".processor",
 )
+
+import sys
+from pathlib import Path
+
+snapshot_download(
+    "lerobot/libero-assets",
+    repo_type="dataset",
+    local_dir=Path(sys.prefix)
+    / (
+        "Lib/site-packages"
+        if sys.platform == "win32"
+        else f"lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages"
+    )
+    / "libero/libero/assets",
+    revision="0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+)
