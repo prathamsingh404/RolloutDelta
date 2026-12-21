@@ -1,0 +1,6 @@
+env: push
+factors: []
+horizon: 60
+policy: servo
+seed: 4
+task: 0

@@ -1,0 +1,6 @@
+env: push
+factors: []
+horizon: 60
+policy: slow
+seed: 4
+task: 0

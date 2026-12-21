@@ -1,0 +1,7 @@
+{
+  "action": "world x m/s clipped [-0.5,0.5]",
+  "policy": "servo",
+  "queue_snapshot": null,
+  "reset": "fresh episode",
+  "revision": "builtin-1"
+}

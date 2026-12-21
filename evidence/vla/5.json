@@ -1,0 +1,63 @@
+{
+  "scenario": {
+    "env": "libero_spatial",
+    "task": 1,
+    "policy": "smolvla",
+    "horizon": 220,
+    "seed": 4,
+    "factors": [
+      {
+        "kind": "brightness",
+        "value": -0.45,
+        "unit": "fraction",
+        "start": 0,
+        "duration": null,
+        "requires": []
+      },
+      {
+        "kind": "observation_delay",
+        "value": 8.0,
+        "unit": "steps",
+        "start": 0,
+        "duration": null,
+        "requires": []
+      },
+      {
+        "kind": "occlusion",
+        "value": 0.35,
+        "unit": "fraction",
+        "start": 0,
+        "duration": null,
+        "requires": []
+      }
+    ]
+  },
+  "identity": "13e37be8c56b887043aac10a2980009056ff4236d9c8f6444a7805b886331b42",
+  "outcome": "TASK_TIMEOUT",
+  "category": "timeout",
+  "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+  "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+  "initial_index": 0,
+  "steps": 220,
+  "control_hz": 20,
+  "physics_hz": 500.0,
+  "chunk": 50,
+  "replan": 10,
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "precision": "fp32",
+  "checkpoint": "lerobot/smolvla_libero",
+  "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+  "digests": {
+    "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+    "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "allocated": 1271506432,
+  "reserved": 1323302912,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "seconds": 34.97692879999886,
+  "rss": 3587207168
+}

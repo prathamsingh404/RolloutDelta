@@ -1,0 +1,1 @@
+From the parent directory run rollout-delta artifact validate PATH then rollout-delta replay --artifact PATH --mode closed-loop. Replace PATH with this directory. LIBERO requires the pinned local assets and CUDA.

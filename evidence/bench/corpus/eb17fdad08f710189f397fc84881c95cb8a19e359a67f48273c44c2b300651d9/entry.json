@@ -1,0 +1,117 @@
+{
+  "category": "timeout",
+  "created": "2026-12-21T16:24:40.807833+00:00",
+  "estimate": 1.0,
+  "id": "eb17fdad08f710189f397fc84881c95cb8a19e359a67f48273c44c2b300651d9",
+  "interval": [
+    0.8315665290169145,
+    1.0
+  ],
+  "location": "bundle",
+  "n": 20,
+  "original": {
+    "env": "push",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "position",
+        "requires": [],
+        "start": 0,
+        "unit": "m",
+        "value": 0.02
+      },
+      {
+        "duration": null,
+        "kind": "friction",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": 0.25
+      },
+      {
+        "duration": null,
+        "kind": "mass",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": 0.2
+      },
+      {
+        "duration": null,
+        "kind": "action_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 18.0
+      },
+      {
+        "duration": null,
+        "kind": "gain",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.25
+      }
+    ],
+    "horizon": 60,
+    "policy": "servo",
+    "seed": 4,
+    "task": 0
+  },
+  "policy_revision": "builtin-1",
+  "reduced": {
+    "env": "push",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "action_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 18.0
+      },
+      {
+        "duration": null,
+        "kind": "gain",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.25
+      }
+    ],
+    "horizon": 60,
+    "policy": "servo",
+    "seed": 4,
+    "task": 0
+  },
+  "replay": "exact",
+  "scenario": {
+    "env": "push",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "action_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 18.0
+      },
+      {
+        "duration": null,
+        "kind": "gain",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.25
+      }
+    ],
+    "horizon": 60,
+    "policy": "servo",
+    "seed": 4,
+    "task": 0
+  },
+  "schema": 1,
+  "tags": [
+    "stress"
+  ]
+}

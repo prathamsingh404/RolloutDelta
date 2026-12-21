@@ -1,0 +1,693 @@
+{
+  "candidate": "slow",
+  "failures": 1,
+  "gates": {
+    "confidence": 0.95,
+    "latency": 0.25,
+    "margin": 0.1,
+    "new_failure": 0.05,
+    "reject_inconclusive": false,
+    "trials": 20
+  },
+  "reference": "servo",
+  "reports": [
+    {
+      "candidate": 0.0,
+      "history": "inconclusive",
+      "id": "c9eee02630ec61fa25de633711b26d9923504f5fa22ffc4dfb84a209e3a1fbed",
+      "interval": [
+        0.6064806405907379,
+        1.0
+      ],
+      "latency_warning": false,
+      "loss": 1.0,
+      "mcnemar": 1.9073486328125e-06,
+      "new_failures": 20,
+      "p95_relative": -0.005159260977751878,
+      "recovered": 0,
+      "reference": 1.0,
+      "rows": [
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 5.619999865302816e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100004
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00011798500127042642,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100004
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 0.00010539999857428484,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100005
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.190499945863847e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100005
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 9.487000079388962e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100006
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.274999989022035e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100006
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.140000186860561e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100007
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.787999922788003e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100007
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.989999747020192e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100008
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 5.646500012517208e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100008
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 9.57000011112541e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100009
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.060499876592072e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100009
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 7.950000144774094e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100010
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00012921499910589768,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100010
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 5.9300000430084765e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100011
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.934499892347954e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100011
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 9.770000178832561e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100012
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 9.485999798926056e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100012
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 9.549999958835542e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100013
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.252499908645404e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100013
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.749999738531187e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100014
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010187000207224624,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100014
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 0.00013000000035390258,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100015
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 5.233499741734703e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100015
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 7.990000085555948e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100016
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.649500177853033e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100016
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.809999831602909e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100017
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 6.282499998633283e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100017
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 8.650000017951243e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100018
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.558499946753726e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100018
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.260000009206124e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100019
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.415000163746298e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100019
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 7.750000077066943e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100020
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00012132500087318471,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100020
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.679999933112413e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100021
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 6.320999873423714e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100021
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 0.00014210000153980218,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100022
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 6.494000062957637e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100022
+        },
+        {
+          "arm": "reference",
+          "category": "success",
+          "error": null,
+          "latency": 6.38999990769662e-05,
+          "outcome": "TASK_SUCCESS",
+          "seed": 100023
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00011290500096947654,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100023
+        }
+      ],
+      "status": "regression"
+    },
+    {
+      "candidate": 0.0,
+      "history": "persistent",
+      "id": "eb17fdad08f710189f397fc84881c95cb8a19e359a67f48273c44c2b300651d9",
+      "interval": [
+        -0.19675967970463107,
+        0.19675967970463107
+      ],
+      "latency_warning": false,
+      "loss": 0.0,
+      "mcnemar": 1.0,
+      "new_failures": 0,
+      "p95_relative": -0.07304773518350194,
+      "recovered": 0,
+      "reference": 0.0,
+      "rows": [
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 9.97800008917693e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100004
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00011979500013694625,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100004
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010481000117579231,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100005
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00011647999999695455,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100005
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.599999928264878e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100006
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.59099984154454e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100006
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010257499980070858,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100007
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.957999780250246e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100007
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.17849987267982e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100008
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.370999839826252e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100008
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 6.597499977942788e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100009
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 9.172499976557446e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100009
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010049999964394373,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100010
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 5.0405001820763574e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100010
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.787499871483305e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100011
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.038499727263113e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100011
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00013464000239764572,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100012
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00011303000173938927,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100012
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.0001012150019960245,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100013
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.0001525900011984049,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100013
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.517500227753767e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100014
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00028915499951835894,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100014
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00041385499935131515,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100015
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00022157999737828496,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100015
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00023819000052753824,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100016
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 9.392500032845418e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100016
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.0001602899996214546,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100017
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.08450004822225e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100017
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00017927500084624623,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100018
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010219999912806076,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100018
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.282499791472219e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100019
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00015332000002672429,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100019
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.004000083019491e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100020
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 9.13600000785662e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100020
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 6.415999978344189e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100021
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 7.425999756378587e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100021
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 9.638500177970851e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100022
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 8.917499962990402e-05,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100022
+        },
+        {
+          "arm": "reference",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010835999892151449,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100023
+        },
+        {
+          "arm": "candidate",
+          "category": "timeout",
+          "error": null,
+          "latency": 0.00010738999990280716,
+          "outcome": "TASK_TIMEOUT",
+          "seed": 100023
+        }
+      ],
+      "status": "inconclusive"
+    }
+  ]
+}

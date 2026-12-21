@@ -1,0 +1,42 @@
+[
+  {
+    "duration": null,
+    "kind": "position",
+    "requires": [],
+    "start": 0,
+    "unit": "m",
+    "value": 0.02
+  },
+  {
+    "duration": null,
+    "kind": "friction",
+    "requires": [],
+    "start": 0,
+    "unit": "fraction",
+    "value": 0.25
+  },
+  {
+    "duration": null,
+    "kind": "mass",
+    "requires": [],
+    "start": 0,
+    "unit": "fraction",
+    "value": 0.2
+  },
+  {
+    "duration": null,
+    "kind": "action_delay",
+    "requires": [],
+    "start": 0,
+    "unit": "steps",
+    "value": 18.0
+  },
+  {
+    "duration": null,
+    "kind": "gain",
+    "requires": [],
+    "start": 0,
+    "unit": "fraction",
+    "value": -0.25
+  }
+]

@@ -1,0 +1,2121 @@
+{
+  "confirmed": true,
+  "confirmed_reduction": true,
+  "elapsed": 4.217999999997119,
+  "fraction_removed": 0.6,
+  "held": {
+    "nominal": "failure_not_retained",
+    "original": "failure_retained",
+    "reduced": "failure_retained"
+  },
+  "initial": 5,
+  "limit": 200,
+  "minimality": "not_certified",
+  "oracle": {
+    "confidence": 0.95,
+    "high": 20,
+    "low": 5,
+    "threshold": 0.7
+  },
+  "original": {
+    "env": "push",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "position",
+        "requires": [],
+        "start": 0,
+        "unit": "m",
+        "value": 0.02
+      },
+      {
+        "duration": null,
+        "kind": "friction",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": 0.25
+      },
+      {
+        "duration": null,
+        "kind": "mass",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": 0.2
+      },
+      {
+        "duration": null,
+        "kind": "action_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 18.0
+      },
+      {
+        "duration": null,
+        "kind": "gain",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.25
+      }
+    ],
+    "horizon": 60,
+    "policy": "servo",
+    "seed": 4,
+    "task": 0
+  },
+  "queries": 11,
+  "reduced": {
+    "env": "push",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "action_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 18.0
+      },
+      {
+        "duration": null,
+        "kind": "gain",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.25
+      }
+    ],
+    "horizon": 60,
+    "policy": "servo",
+    "seed": 4,
+    "task": 0
+  },
+  "retained": 2,
+  "seconds_limit": 7200,
+  "stop": "rollout_budget",
+  "strategy": "fixed",
+  "target": "timeout",
+  "trace": [
+    {
+      "cost": 5.0,
+      "factors": [
+        "position",
+        "friction",
+        "mass",
+        "action_delay",
+        "gain"
+      ],
+      "hits": 20,
+      "interval": [
+        0.8315665290169145,
+        1.0
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 20,
+      "values": [
+        0.02,
+        0.25,
+        0.2,
+        18.0,
+        -0.25
+      ],
+      "verdict": "failure_retained"
+    },
+    {
+      "cost": 2.0,
+      "factors": [
+        "position",
+        "friction"
+      ],
+      "hits": 0,
+      "interval": [
+        0.0,
+        0.1684334709830855
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 40,
+      "values": [
+        0.02,
+        0.25
+      ],
+      "verdict": "failure_not_retained"
+    },
+    {
+      "cost": 3.0,
+      "factors": [
+        "mass",
+        "action_delay",
+        "gain"
+      ],
+      "hits": 20,
+      "interval": [
+        0.8315665290169145,
+        1.0
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 60,
+      "values": [
+        0.2,
+        18.0,
+        -0.25
+      ],
+      "verdict": "failure_retained"
+    },
+    {
+      "cost": 1.0,
+      "factors": [
+        "mass"
+      ],
+      "hits": 0,
+      "interval": [
+        0.0,
+        0.1684334709830855
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 80,
+      "values": [
+        0.2
+      ],
+      "verdict": "failure_not_retained"
+    },
+    {
+      "cost": 2.0,
+      "factors": [
+        "action_delay",
+        "gain"
+      ],
+      "hits": 20,
+      "interval": [
+        0.8315665290169145,
+        1.0
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 100,
+      "values": [
+        18.0,
+        -0.25
+      ],
+      "verdict": "failure_retained"
+    },
+    {
+      "cost": 1.0,
+      "factors": [
+        "action_delay"
+      ],
+      "hits": 0,
+      "interval": [
+        0.0,
+        0.1684334709830855
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 120,
+      "values": [
+        18.0
+      ],
+      "verdict": "failure_not_retained"
+    },
+    {
+      "cost": 1.0,
+      "factors": [
+        "gain"
+      ],
+      "hits": 0,
+      "interval": [
+        0.0,
+        0.1684334709830855
+      ],
+      "n": 20,
+      "stage": "search",
+      "used": 140,
+      "values": [
+        -0.25
+      ],
+      "verdict": "failure_not_retained"
+    },
+    {
+      "cost": 0,
+      "factors": [],
+      "hits": 0,
+      "interval": [
+        0.0,
+        1.0
+      ],
+      "n": 0,
+      "stage": "search",
+      "used": 140,
+      "values": [],
+      "verdict": "inconclusive"
+    },
+    {
+      "cost": 0,
+      "factors": [],
+      "hits": 0,
+      "interval": [
+        0.0,
+        0.1684334709830855
+      ],
+      "n": 20,
+      "stage": "nominal",
+      "used": 160,
+      "values": [],
+      "verdict": "failure_not_retained"
+    },
+    {
+      "cost": 5.0,
+      "factors": [
+        "position",
+        "friction",
+        "mass",
+        "action_delay",
+        "gain"
+      ],
+      "hits": 20,
+      "interval": [
+        0.8315665290169145,
+        1.0
+      ],
+      "n": 20,
+      "stage": "original",
+      "used": 180,
+      "values": [
+        0.02,
+        0.25,
+        0.2,
+        18.0,
+        -0.25
+      ],
+      "verdict": "failure_retained"
+    },
+    {
+      "cost": 2.0,
+      "factors": [
+        "action_delay",
+        "gain"
+      ],
+      "hits": 20,
+      "interval": [
+        0.8315665290169145,
+        1.0
+      ],
+      "n": 20,
+      "stage": "reduced",
+      "used": 200,
+      "values": [
+        18.0,
+        -0.25
+      ],
+      "verdict": "failure_retained"
+    }
+  ],
+  "trials": [
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.025071999996725935,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.022079200000007404,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.0259635000002163,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.02576269999917713,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.022865499999170424,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.018655600000784034,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.02256629999828874,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.027052800000092248,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.025470300002780277,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.027055999998992775,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.021875999998883344,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.019817300002614502,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.01961710000250605,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.02666780000072322,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.021406100000604056,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.022354799999448005,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.022236799999518553,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.0200790999988385,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.015527200001088204,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 0,
+      "seconds": 0.015726099998573773,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.0197212999992189,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.01401609999811626,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.012163100000179838,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.010261499999614898,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.010366400001657894,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.014494200000626734,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.019182399999408517,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.021127600000909297,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.015926799998851493,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.011384100002032937,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.01676009999937378,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.01885480000055395,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.014871699997456744,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.014663999998447252,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.01541930000166758,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.017467999998189043,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.013369500000408152,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.01360729999942123,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.011998600002698367,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 1,
+      "seconds": 0.019806300002528587,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.030017699999007164,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.0178581000000122,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.021319000003131805,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.024063599998044083,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.021065299999463605,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.017002399999910267,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.015370299999631243,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.015528899999480927,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.017216299998835893,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.01489910000236705,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.015459799997188384,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.017973699999856763,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.018282100001670187,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.017801199999667006,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.015275000001565786,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.028914400001667673,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.025339700001495657,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.017728499999066116,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.01660289999927045,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 2,
+      "seconds": 0.02066460000060033,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.020525799998722505,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.0188068999996176,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.02254990000074031,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.021265999999741325,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.021147399998881156,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.022049700000934536,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.018157400001655333,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.015533999998297077,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.01782169999933103,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.013150700000551296,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.018079299999953946,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.023729299999104114,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.012999599999602651,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.02225179999732063,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.013424599997961195,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.018161800002417294,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.020610499999747844,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.018236399999295827,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.01737219999995432,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 3,
+      "seconds": 0.021954899999400368,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.02864419999968959,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.01579909999782103,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.019219599998905323,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.01679060000242316,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.017228500000783242,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.02556430000186083,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.02331200000116951,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.029279499998665415,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.023143399997934466,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.023071799998433562,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.02279110000017681,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.026008499997260515,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.024655699999129865,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.023032799999782583,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.024203699998906814,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.025861000001896173,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.017216599997482263,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.025906299997586757,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.02272620000076131,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 4,
+      "seconds": 0.023498799997469177,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.024679300000570947,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.02510970000002999,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.0238363999997091,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.02460169999903883,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.0228038999994169,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.021275999999488704,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.02110969999921508,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.0273230999991938,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.01944759999969392,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.022666400000161957,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.021577799998340197,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.02465179999853717,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.020026599999255268,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.022551300000486663,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.029336700001294957,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.02548190000015893,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.027942199998506112,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.024348499999177875,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.024135600000590784,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 5,
+      "seconds": 0.02482890000101179,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.026707900000474183,
+      "seed": 4,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.02253519999794662,
+      "seed": 5,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.020646199998736847,
+      "seed": 6,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.024189399999158923,
+      "seed": 7,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.019761700001254212,
+      "seed": 8,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.013969499999802792,
+      "seed": 9,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.022994099999777973,
+      "seed": 10,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.02016449999791803,
+      "seed": 11,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.016712000000552507,
+      "seed": 12,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.01734980000037467,
+      "seed": 13,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.024889899999834597,
+      "seed": 14,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.022211399998923298,
+      "seed": 15,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.02462799999921117,
+      "seed": 16,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.022296700000879355,
+      "seed": 17,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.024556099997425918,
+      "seed": 18,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.021173799999814946,
+      "seed": 19,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.02115860000048997,
+      "seed": 20,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.027387899997847853,
+      "seed": 21,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.021271400000841822,
+      "seed": 22,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 6,
+      "seconds": 0.015507299998716917,
+      "seed": 23,
+      "stage": "search"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.015680299999075942,
+      "seed": 2147483652,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.019211499999073567,
+      "seed": 2147483653,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.017509399996924913,
+      "seed": 2147483654,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.016746699999202974,
+      "seed": 2147483655,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.011791299999458715,
+      "seed": 2147483656,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.01905610000176239,
+      "seed": 2147483657,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.02568770000289078,
+      "seed": 2147483658,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.02801270000054501,
+      "seed": 2147483659,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.013966200000140816,
+      "seed": 2147483660,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.01404739999998128,
+      "seed": 2147483661,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.016202399998292094,
+      "seed": 2147483662,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.01427960000000894,
+      "seed": 2147483663,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.016359199998987606,
+      "seed": 2147483664,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.017929199999343837,
+      "seed": 2147483665,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.020428699997864896,
+      "seed": 2147483666,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.011142700001073536,
+      "seed": 2147483667,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.016488299999764422,
+      "seed": 2147483668,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.015903999999864027,
+      "seed": 2147483669,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.016824000002088724,
+      "seed": 2147483670,
+      "stage": "nominal"
+    },
+    {
+      "category": "success",
+      "error": null,
+      "outcome": "TASK_SUCCESS",
+      "query": 8,
+      "seconds": 0.014689799998450326,
+      "seed": 2147483671,
+      "stage": "nominal"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.02366239999901154,
+      "seed": 2147483652,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.02216000000044005,
+      "seed": 2147483653,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.021950999998807674,
+      "seed": 2147483654,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.020189199996821117,
+      "seed": 2147483655,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.017523300000902964,
+      "seed": 2147483656,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.021396100000856677,
+      "seed": 2147483657,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.01727039999968838,
+      "seed": 2147483658,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.022830699999758508,
+      "seed": 2147483659,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.022122499998658895,
+      "seed": 2147483660,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.020315500001743203,
+      "seed": 2147483661,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.018069400000968017,
+      "seed": 2147483662,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.017445200002839556,
+      "seed": 2147483663,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.016978700001345715,
+      "seed": 2147483664,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.020068399997398956,
+      "seed": 2147483665,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.026238700000249082,
+      "seed": 2147483666,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.018165099998441292,
+      "seed": 2147483667,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.017351499998767395,
+      "seed": 2147483668,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.023146399998950073,
+      "seed": 2147483669,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.026257999998051673,
+      "seed": 2147483670,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 9,
+      "seconds": 0.02397449999989476,
+      "seed": 2147483671,
+      "stage": "original"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.02543120000336785,
+      "seed": 2147483652,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.024784899997030152,
+      "seed": 2147483653,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.021000299999286653,
+      "seed": 2147483654,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.02358749999984866,
+      "seed": 2147483655,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.029945300000690622,
+      "seed": 2147483656,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.026646399997844128,
+      "seed": 2147483657,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.031162399998720502,
+      "seed": 2147483658,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.02370080000036978,
+      "seed": 2147483659,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.023068200000125216,
+      "seed": 2147483660,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.031157599998550722,
+      "seed": 2147483661,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.023318300001847092,
+      "seed": 2147483662,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.020044100001541665,
+      "seed": 2147483663,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.027570400001422968,
+      "seed": 2147483664,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.02907960000084131,
+      "seed": 2147483665,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.021060900002339622,
+      "seed": 2147483666,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.021434500002214918,
+      "seed": 2147483667,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.027529399998456938,
+      "seed": 2147483668,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.02317419999963022,
+      "seed": 2147483669,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.01705270000093151,
+      "seed": 2147483670,
+      "stage": "reduced"
+    },
+    {
+      "category": "timeout",
+      "error": null,
+      "outcome": "TASK_TIMEOUT",
+      "query": 10,
+      "seconds": 0.025746200000867248,
+      "seed": 2147483671,
+      "stage": "reduced"
+    }
+  ],
+  "used": 200
+}

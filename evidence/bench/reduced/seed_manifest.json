@@ -1,0 +1,13 @@
+{
+  "initial_rng": {
+    "bit_generator": "PCG64",
+    "has_uint32": 0,
+    "state": {
+      "inc": 278272906083703887290699702293328866393,
+      "state": 332806122749106136734401566509265957453
+    },
+    "uinteger": 0
+  },
+  "seed": 4,
+  "torch_cuda_state": null
+}

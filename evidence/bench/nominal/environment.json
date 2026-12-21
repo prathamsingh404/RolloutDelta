@@ -1,0 +1,24 @@
+{
+  "env": "push",
+  "metadata": {
+    "action": "world x m/s clipped [-0.5,0.5]",
+    "control_hz": 50,
+    "physics_hz": 500,
+    "rng": {
+      "bit_generator": "PCG64",
+      "has_uint32": 0,
+      "state": {
+        "inc": 278272906083703887290699702293328866393,
+        "state": 332806122749106136734401566509265957453
+      },
+      "uinteger": 0
+    },
+    "rss": 300445696,
+    "seconds": 0.016556299997319,
+    "steps": 41,
+    "target": 0.22,
+    "xml": "<mujoco><option timestep=\"0.002\" integrator=\"implicitfast\"/>\n <worldbody>\n <light pos=\"0 0 1\"/>\n <camera euler=\"0 0 0.0\" name=\"top\"  pos=\"0.1 0 0.7\"/>\n <geom type=\"plane\" size=\"1 1 .1\" friction=\".1 .005 .0001\"/>\n <body name=\"finger\" pos=\"-.07 0 .03\"><joint name=\"pusher\" type=\"slide\" axis=\"1 0 0\"/>\n <geom type=\"box\" size=\".015 .06 .025\" mass=\".5\" rgba=\".2 .4 .9 1\"/></body>\n <body name=\"block\" pos=\"0 0 .03\"><freejoint/>\n <geom type=\"box\" size=\".03 .03 .03\" mass=\"0.15\"\n friction=\"0.5 .005 .0001\" rgba=\".9 .4 .2 1\"/></body>\n </worldbody>\n <actuator><velocity joint=\"pusher\" kv=\"80\" ctrlrange=\"-.5 .5\"/></actuator>\n </mujoco>"
+  },
+  "mujoco": "3.3.7",
+  "task": 0
+}

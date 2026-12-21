@@ -1,0 +1,28 @@
+{
+  "category": "timeout",
+  "created": "2026-12-21T16:24:41.466289+00:00",
+  "estimate": 1.0,
+  "id": "c9eee02630ec61fa25de633711b26d9923504f5fa22ffc4dfb84a209e3a1fbed",
+  "interval": [
+    0.025000000000000022,
+    1.0
+  ],
+  "location": "bundle",
+  "n": 1,
+  "original": null,
+  "policy_revision": "builtin-1",
+  "reduced": null,
+  "replay": null,
+  "scenario": {
+    "env": "push",
+    "factors": [],
+    "horizon": 60,
+    "policy": "slow",
+    "seed": 4,
+    "task": 0
+  },
+  "schema": 1,
+  "tags": [
+    "control"
+  ]
+}

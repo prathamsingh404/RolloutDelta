@@ -1,0 +1,18 @@
+env: push
+factors:
+- duration: null
+  kind: action_delay
+  requires: []
+  start: 0
+  unit: steps
+  value: 18.0
+- duration: null
+  kind: gain
+  requires: []
+  start: 0
+  unit: fraction
+  value: -0.25
+horizon: 60
+policy: servo
+seed: 4
+task: 0

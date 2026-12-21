@@ -1,0 +1,73 @@
+{
+  "adapters": {
+    "libero_spatial": {
+      "contact_tracking": true,
+      "deterministic_reset": false,
+      "families": [
+        "visual",
+        "temporal",
+        "language",
+        "control"
+      ],
+      "object_tracking": false,
+      "policy_state_serialization": false,
+      "state_capture": true,
+      "state_restore": false
+    },
+    "push": {
+      "contact_tracking": true,
+      "deterministic_reset": true,
+      "families": [
+        "physical",
+        "visual",
+        "temporal",
+        "control"
+      ],
+      "object_tracking": true,
+      "policy_state_serialization": false,
+      "state_capture": true,
+      "state_restore": true
+    },
+    "synthetic": {
+      "contact_tracking": false,
+      "deterministic_reset": true,
+      "families": [
+        "control",
+        "language",
+        "physical",
+        "temporal",
+        "visual"
+      ],
+      "object_tracking": false,
+      "policy_state_serialization": false,
+      "state_capture": false,
+      "state_restore": false
+    }
+  },
+  "arch": "AMD64",
+  "backend": "default",
+  "disk_free": 272896188416,
+  "driver": "name, driver_version, memory.free [MiB], memory.total [MiB]\nNVIDIA GeForce RTX 5050 Laptop GPU, 621.40, 6000 MiB, 8151 MiB",
+  "free": 5776646144,
+  "hf-libero": null,
+  "lerobot": null,
+  "model_cache": ".weights",
+  "mujoco": "3.3.7",
+  "numpy": "2.4.6",
+  "os": "Windows-10-10.0.29728-SP0",
+  "pyarrow": "27.0.0",
+  "python": "3.11.16 (main, Aug 25 2026, 13:59:19) [MSC v.1944 64 bit (AMD64)]",
+  "ram": 25062109184,
+  "render": [
+    1,
+    96,
+    128,
+    3
+  ],
+  "robosuite": null,
+  "rollout-delta": "0.1.0",
+  "scipy": "1.17.1",
+  "torch": null,
+  "torchvision": null,
+  "transformers": null
+}
