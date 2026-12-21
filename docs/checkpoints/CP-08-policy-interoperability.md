@@ -1,0 +1,1 @@
+See CP-04 and research/upstream_compatibility.md. Policy actions denote controller inputs, not measured end-effector motion. The model observes the current input on replans every ten control steps. Between replans queued actions are consumed. No inference-time queue serialization or arbitrary mid-episode resume.
