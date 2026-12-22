@@ -1,0 +1,866 @@
+[
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": true,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.6398082999949111,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": false,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.08204539999860572,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": false,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.10883710000052815,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": true,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.08520400000270456,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": true,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.08185239999875193,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": false,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.08343250000325497,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": false,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.08346739999979036,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "camera",
+    "value": 10,
+    "enabled": true,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.08157539999956498,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": true,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.08923219999996945,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": false,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.09545500000240281,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": false,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.10412689999793656,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": true,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.09500049999769544,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": true,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.1044631999975536,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": false,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.0715492000017548,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": false,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.06337239999993471,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "light",
+    "value": -0.8,
+    "enabled": true,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.0803301999985706,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.007225900000776164,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.004390899994177744,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.00716429999738466,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.007472799996321555,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.004659199999878183,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.0038038999991840683,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.007993799998075701,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_jitter",
+    "value": 5,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.0063998000041465275,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": true,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.09423789999709697,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": false,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.0818007000052603,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": false,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.09996119999414077,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": true,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.09437389999948209,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": true,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.07685889999993378,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": false,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.08396950000314973,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": false,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.08096630000363803,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "brightness",
+    "value": -0.3,
+    "enabled": true,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.11092459999781568,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": true,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.07842119999986608,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": false,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.07319310000457335,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": false,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.06556979999731993,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": true,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.0712889999995241,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": true,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.07975710000027902,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": false,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.07959000000118976,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": false,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.07096959999762475,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "occlusion",
+    "value": 0.3,
+    "enabled": true,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.08113849999790546,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": true,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.08614400000078604,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": false,
+    "seed": 0,
+    "render": true,
+    "seconds": 0.07826829999976326,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": false,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.07817639999848325,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": true,
+    "seed": 1,
+    "render": true,
+    "seconds": 0.08321930000238353,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": true,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.10395219999918481,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": false,
+    "seed": 2,
+    "render": true,
+    "seconds": 0.09792049999668961,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": false,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.08179750000272179,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "noise",
+    "value": 0.05,
+    "enabled": true,
+    "seed": 3,
+    "render": true,
+    "seconds": 0.0906265000012354,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.0039480999985244125,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.005232100003922824,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.0037155000027269125,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.004361899998912122,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.0048712999996496364,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.005527699999220204,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.004474800000025425,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "position",
+    "value": 0.02,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.007866799998737406,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.006420000005164184,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.004995899995265063,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.005183600005693734,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.006968499998038169,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.004699799996160436,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.006627999995544087,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.0037063999989186414,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "friction",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.0036581999956979416,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.0055815000014263205,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.00645789999543922,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.004689399997005239,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.00645720000466099,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.006996899996011052,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.005666199998813681,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.00774729999830015,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "mass",
+    "value": 0.2,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.006423600003472529,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.007000500001595356,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.003450900003372226,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.004787300000316463,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.008163999998942018,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.003688600001623854,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.004387599998153746,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.006592500001715962,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "observation_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.004271500001777895,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.003811999995377846,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.0041835999945760705,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.007519399994635023,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.004798600006324705,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.004528299999947194,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.0077444999988074414,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.011791500000981614,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "action_delay",
+    "value": 3,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.009803100001590792,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": true,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.008413399998971727,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": false,
+    "seed": 0,
+    "render": false,
+    "seconds": 0.004051300005812664,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": false,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.004520399998000357,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": true,
+    "seed": 1,
+    "render": false,
+    "seconds": 0.005151000004843809,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": true,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.004706399995484389,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": false,
+    "seed": 2,
+    "render": false,
+    "seconds": 0.005285100000037346,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": false,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.0059819000016432256,
+    "outcome": "TASK_TIMEOUT"
+  },
+  {
+    "kind": "gain",
+    "value": -0.25,
+    "enabled": true,
+    "seed": 3,
+    "render": false,
+    "seconds": 0.006958999998460058,
+    "outcome": "TASK_TIMEOUT"
+  }
+]

@@ -10,6 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # unit, lower and upper additive change, family
 FACTORS = {
+    "light": ("fraction", -1, 1, "visual"),
+    "action_jitter": ("steps", 0, 20, "temporal"),
     "camera": ("deg", -30, 30, "visual"),
     "brightness": ("fraction", -1, 1, "visual"),
     "occlusion": ("fraction", 0, 1, "visual"),
@@ -36,7 +38,7 @@ CAPS = {
         families=["visual", "temporal", "language", "control"],
         state_capture=True,
         state_restore=False,
-        object_tracking=False,
+        object_tracking=True,
         contact_tracking=True,
         deterministic_reset=False,
         policy_state_serialization=False,
@@ -81,7 +83,9 @@ class Factor(Strict):
             or (u in ("steps", "variant") and not self.value.is_integer())
         ):
             raise ValueError("wrong units or magnitude")
-        if (g == "physical" or self.kind == "camera") and (self.start or self.duration):
+        if (g == "physical" or self.kind in ("light", "camera")) and (
+            self.start or self.duration
+        ):
             raise ValueError("reset only")
         return self
 
@@ -96,6 +100,7 @@ class Factor(Strict):
 
 class Scenario(Strict):
     env: Literal["push", "synthetic", "libero_spatial"] = "push"
+    variant: Literal[0, 1726, 1727, 1728] = 0
     initial_index: int = Field(default=0, ge=0, le=49)
     task: int = Field(default=0, ge=0, le=9)
     policy: str = "servo"
@@ -109,6 +114,10 @@ class Scenario(Strict):
             self.env != "libero_spatial" and (self.task or self.initial_index)
         ):
             raise ValueError("unsupported policy or task")
+        if self.variant and (
+            self.task or self.initial_index or self.env != "libero_spatial"
+        ):
+            raise ValueError("layout fixes task and initialization")
         seen = set()
         for f in self.factors:
             if (
@@ -135,7 +144,9 @@ class Scenario(Strict):
         return hashlib.sha256(
             json.dumps(
                 self.model_dump(
-                    exclude={"initial_index"} if not self.initial_index else set()
+                    exclude={
+                        k for k in ("variant", "initial_index") if not getattr(self, k)
+                    }
                 ),
                 sort_keys=True,
             ).encode()

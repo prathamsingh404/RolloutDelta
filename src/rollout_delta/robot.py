@@ -130,6 +130,11 @@ def libero(s, actions=None):
         / task.problem_folder
         / task.init_states_file
     )
+    bddl = Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file
+    if s.variant:
+        from .layouts import layout
+
+        path, bddl = layout(s.variant)
     with torch.serialization.safe_globals(
         [
             (np._core.multiarray._reconstruct, "numpy.core.multiarray._reconstruct"),
@@ -139,17 +144,29 @@ def libero(s, actions=None):
             np.dtypes.Float32DType,
         ]
     ):
-        init = np.asarray(torch.load(path, weights_only=True)[s.initial_index])
+        states_in = torch.load(path, weights_only=True)
+        init = (
+            np.asarray(states_in).reshape(-1)
+            if s.variant
+            else np.asarray(states_in[s.initial_index])
+        )
     env = OffScreenRenderEnv(
-        bddl_file_name=str(
-            Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file
-        ),
+        bddl_file_name=str(bddl),
         camera_heights=256,
         camera_widths=256,
     )
     try:
         env.seed(s.seed)
         env.env.reset()
+        if (
+            init.shape != env.sim.get_state().flatten().shape
+            or not np.isfinite(init).all()
+        ):
+            raise ValueError(
+                f"initial shape {init.shape} vs {env.sim.get_state().flatten().shape}"
+            )
+        if s.value("light"):
+            env.sim.model._model.light_diffuse[:] *= 1 + s.value("light")
         raw = env.set_init_state(init)
         for _ in range(10):
             raw, *_ = env.step(get_libero_dummy_action())
@@ -247,6 +264,11 @@ def libero(s, actions=None):
                 initial_geometry=frames[0].tolist(),
                 diagnosis=classify(frames, ok),
                 task_name=task.name,
+                variant=s.variant,
+                light_diffuse=env.sim.model._model.light_diffuse.tolist(),
+                objects=list(env.env.obj_body_id),
+                bddl_sha256=hashlib.sha256(bddl.read_bytes()).hexdigest(),
+                init_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 instruction=task.language,
                 initial_index=s.initial_index,
                 steps=len(rows),

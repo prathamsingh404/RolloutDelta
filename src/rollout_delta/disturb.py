@@ -16,6 +16,8 @@ def pixels(image, s, i, channel=0):
 
 def delay(history, s, i, kind):
     j = i - int(s.value(kind + "_delay", i))
+    if kind == "action" and (bound := int(s.value("action_jitter", i))):
+        j -= int(np.random.default_rng([s.seed, i, 741]).integers(bound + 1))
     if j < 0 and kind == "action":
         return np.zeros_like(history[0])
     return history[max(0, j)]

@@ -14,6 +14,8 @@ def profile():
     records = []
     for k, v in dict(
         camera=10,
+        light=-0.8,
+        action_jitter=5,
         brightness=-0.3,
         occlusion=0.3,
         noise=0.05,

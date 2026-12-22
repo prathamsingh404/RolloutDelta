@@ -36,6 +36,7 @@ def snapshot(m, d):
 def push(s, render=False, actions=None, initial=None):
     model = xml(s)
     m = mj.MjModel.from_xml_string(model)
+    m.light_diffuse[:] *= 1 + s.value("light")
     d = mj.MjData(m)
     rng = np.random.default_rng(s.seed)
     d.qpos[1] = rng.uniform(-0.008, 0.008) + s.value("position")
@@ -47,7 +48,8 @@ def push(s, render=False, actions=None, initial=None):
     if d.qpos[1] >= 0.22:
         raise ValueError("pre-satisfied goal")
     render = render or any(
-        f.kind in ("brightness", "camera", "noise", "occlusion") for f in s.factors
+        f.kind in ("brightness", "light", "camera", "noise", "occlusion")
+        for f in s.factors
     )
     commands = []
     observations = []
@@ -104,6 +106,7 @@ def push(s, render=False, actions=None, initial=None):
         data,
         dict(
             xml=model,
+            light_diffuse=m.light_diffuse.tolist(),
             control_hz=50,
             physics_hz=500,
             steps=len(rows),
