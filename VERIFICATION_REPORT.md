@@ -25,6 +25,8 @@ All direct reproduction commands are in [the README](README.md). Use fresh outpu
 
 [Run 50964276150](https://github.com/prathamsingh404/RolloutDelta/actions/runs/50964276150) passed Windows verification and 82 of 83 Linux tests, including every rendering case. A cross-platform replay of the Windows push bundle retained its outcome but failed a byte-exact assertion. Keep the same-platform exact checks. Test the published case separately on Linux against its recorded outcome, step count, applied controls, sub-millimeter position difference and an independent status calculation. This is a separate portability diagnostic added after observing a discrepancy. It never changes the replay classification or oracle threshold.
 
+The [Linux follow-up](https://github.com/prathamsingh404/RolloutDelta/actions/runs/50965555982/job/157338214335) ran all 83 tests successfully. Its [raw result](evidence/extension/linux_replay.json) reports identical applied commands, eight differing contact counts and 0.515 mm maximum block displacement across operating systems. The class remains outcome_reproduced. A local attempt to start the Ubuntu WSL distribution could not attach its missing disk. No WSL changes were made. The Linux result comes from hosted execution.
+
 ## Historical pilot verification
 
 
