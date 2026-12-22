@@ -99,7 +99,7 @@ def prepare(raw, contiguous=False):
     return LiberoProcessorStep()._process_observation(obs)
 
 
-def libero(s, actions=None):
+def libero(s, actions=None, checkpoint=None, video=None):
     import torch
     from lerobot.envs.libero import (
         OffScreenRenderEnv,
@@ -198,6 +198,19 @@ def libero(s, actions=None):
                     obs["observation.images." + dst] = obs.pop(
                         "observation.images." + src
                     )
+            if video is not None:
+                video.append(
+                    np.concatenate(
+                        [
+                            np.rint(obs[k][0].permute(1, 2, 0).numpy() * 255).astype(
+                                np.uint8
+                            )
+                            for k in sorted(obs)
+                            if "images" in k
+                        ],
+                        axis=1,
+                    )
+                )
             images.append(
                 list(
                     hashlib.sha256(
@@ -213,7 +226,11 @@ def libero(s, actions=None):
             if x.shape != (8,):
                 raise ValueError("state dimensions")
             obs["task"] = [language(task.language, s, i)]
-            if actions is None:
+            if checkpoint is not None and checkpoint.step == i:
+                checkpoint.apply(env, model, commands, images, digests)
+            if checkpoint is not None and checkpoint.restore and i < checkpoint.step:
+                cmd = checkpoint.data["commands"][i]
+            elif actions is None:
                 try:
                     with torch.inference_mode():
                         cmd = (

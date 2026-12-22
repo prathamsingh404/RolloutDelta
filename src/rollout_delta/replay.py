@@ -14,6 +14,7 @@ def compare(a, b, mode, tol=1e-8):
         "applied",
         "obs",
         "contacts",
+        "geometry",
         "image_hash",
         "rgb",
         "command",
