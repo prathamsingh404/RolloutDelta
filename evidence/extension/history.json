@@ -1,0 +1,98 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "elapsed": 80.43700000000536,
+      "record": {
+        "error": "worker exited",
+        "exitcode": 47
+      },
+      "status": "INFRASTRUCTURE_ERROR"
+    },
+    {
+      "attempt": 2,
+      "elapsed": 92.70300000000134,
+      "record": {
+        "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+        "allocated": 1271637504,
+        "artifact": "1-2",
+        "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+        "category": "success",
+        "checkpoint": "lerobot/smolvla_libero",
+        "chunk": 50,
+        "control_hz": 20,
+        "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "diagnosis": "success",
+        "digests": {
+          "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+          "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+          "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+          "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+        },
+        "geometry_mismatches": 0,
+        "identity": "96db1d2874a70d66c962292f85ce8772c03d83f40e40fa35e11e8e7b6c94a9dd",
+        "init_sha256": "cbbc73792ce546c9bec181fd328a411d3183074840b282671dee481511381d0a",
+        "initial_geometry": [
+          -0.06347436697969931,
+          0.20202566461956376,
+          0.8984038715812133,
+          0.05341726860458882,
+          0.20518007059330337,
+          0.9024995808477997,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_index": 0,
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "light_diffuse": [
+          [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ]
+        ],
+        "native_replan": 10,
+        "objects": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1",
+          "wooden_cabinet_1",
+          "flat_stove_1"
+        ],
+        "outcome": "TASK_SUCCESS",
+        "physics_hz": 500.0,
+        "precision": "fp32",
+        "replan": 10,
+        "reserved": 1323302912,
+        "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+        "rss": 3510161408,
+        "scenario": {
+          "env": "libero_spatial",
+          "factors": [],
+          "horizon": 220,
+          "initial_index": 0,
+          "policy": "smolvla_contiguous",
+          "seed": 4,
+          "task": 0,
+          "variant": 0
+        },
+        "seconds": 89.27628939999704,
+        "steps": 73,
+        "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "variant": 0
+      },
+      "status": "TASK_SUCCESS"
+    }
+  ],
+  "remaining": 0
+}

@@ -1,0 +1,5 @@
+{
+  "cuda_bytes": 1232014336,
+  "exit": 47,
+  "location": "after first denoiser computation within sample_actions"
+}

@@ -1,0 +1,41 @@
+{
+  "00-clean": {
+    "steps": 99,
+    "match": {
+      "image_hash": true,
+      "state": true,
+      "q": true,
+      "obs": true,
+      "geometry": true,
+      "contacts": true,
+      "applied": true
+    },
+    "outcome": "TASK_SUCCESS"
+  },
+  "00-full": {
+    "steps": 220,
+    "match": {
+      "image_hash": true,
+      "state": true,
+      "q": true,
+      "obs": true,
+      "geometry": true,
+      "contacts": true,
+      "applied": true
+    },
+    "outcome": "TASK_TIMEOUT"
+  },
+  "00-delay": {
+    "steps": 220,
+    "match": {
+      "image_hash": false,
+      "state": true,
+      "q": true,
+      "obs": true,
+      "geometry": true,
+      "contacts": true,
+      "applied": true
+    },
+    "outcome": "TASK_TIMEOUT"
+  }
+}

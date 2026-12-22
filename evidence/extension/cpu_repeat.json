@@ -1,0 +1,245 @@
+{
+  "diagnostics": {
+    "CANCELLED": 0,
+    "INFRASTRUCTURE_ERROR": 0,
+    "INVALID_SCENARIO": 0,
+    "NOT_EXECUTED": 0,
+    "POLICY_ERROR": 0,
+    "SIMULATOR_ERROR": 0,
+    "TASK_FAILURE": 0,
+    "TASK_SUCCESS": 600,
+    "TASK_TIMEOUT": 40
+  },
+  "discovery": {
+    "grid": {
+      "CANCELLED": 0,
+      "INFRASTRUCTURE_ERROR": 0,
+      "INVALID_SCENARIO": 0,
+      "NOT_EXECUTED": 0,
+      "POLICY_ERROR": 0,
+      "SIMULATOR_ERROR": 0,
+      "TASK_FAILURE": 0,
+      "TASK_SUCCESS": 48,
+      "TASK_TIMEOUT": 16
+    },
+    "random": {
+      "CANCELLED": 0,
+      "INFRASTRUCTURE_ERROR": 0,
+      "INVALID_SCENARIO": 0,
+      "NOT_EXECUTED": 0,
+      "POLICY_ERROR": 0,
+      "SIMULATOR_ERROR": 0,
+      "TASK_FAILURE": 0,
+      "TASK_SUCCESS": 50,
+      "TASK_TIMEOUT": 14
+    }
+  },
+  "intervals": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.1684334709830855
+    ],
+    [
+      5.0,
+      0.0,
+      0.0,
+      0.1684334709830855
+    ],
+    [
+      10.0,
+      0.0,
+      0.0,
+      0.1684334709830855
+    ],
+    [
+      15.0,
+      0.0,
+      0.0,
+      0.1684334709830855
+    ],
+    [
+      18.0,
+      0.0,
+      0.0,
+      0.1684334709830855
+    ],
+    [
+      19.0,
+      0.0,
+      0.0,
+      0.1684334709830855
+    ],
+    [
+      20.0,
+      0.6,
+      0.3605425873072448,
+      0.8088099392744295
+    ],
+    [
+      21.0,
+      1.0,
+      0.8315665290169145,
+      1.0
+    ],
+    [
+      22.0,
+      1.0,
+      0.8315665290169145,
+      1.0
+    ],
+    [
+      25.0,
+      1.0,
+      0.8315665290169145,
+      1.0
+    ],
+    [
+      30.0,
+      1.0,
+      0.8315665290169145,
+      1.0
+    ]
+  ],
+  "reduction": [
+    {
+      "confirmed_reduction": true,
+      "elapsed": 0.9219999999986612,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "hierarchical",
+      "used": 64
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 1.0,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "greedy",
+      "used": 66
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 0.9530000000013388,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "ddmin",
+      "used": 68
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 1.0469999999986612,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "magnitude",
+      "used": 74
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 1.0619999999980791,
+      "initial": 5,
+      "minimality": "finite_min_cost",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "exhaustive",
+      "used": 77
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 1.0780000000013388,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "interaction",
+      "used": 77
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 1.3910000000032596,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "random",
+      "used": 92
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 1.4690000000045984,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "repeated",
+      "used": 100
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 2.2659999999959837,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "search_complete",
+      "strategy": "statistical-ddmin",
+      "used": 147
+    },
+    {
+      "confirmed_reduction": true,
+      "elapsed": 2.7030000000013388,
+      "initial": 5,
+      "minimality": "not_certified",
+      "retained": 2,
+      "stop": "rollout_budget",
+      "strategy": "fixed",
+      "used": 200
+    }
+  ],
+  "reduction_counts": {
+    "CANCELLED": 0,
+    "INFRASTRUCTURE_ERROR": 0,
+    "INVALID_SCENARIO": 0,
+    "NOT_EXECUTED": 0,
+    "POLICY_ERROR": 0,
+    "SIMULATOR_ERROR": 0,
+    "TASK_FAILURE": 0,
+    "TASK_SUCCESS": 404,
+    "TASK_TIMEOUT": 561
+  },
+  "regression": {
+    "CANCELLED": 0,
+    "INFRASTRUCTURE_ERROR": 0,
+    "INVALID_SCENARIO": 0,
+    "NOT_EXECUTED": 0,
+    "POLICY_ERROR": 0,
+    "SIMULATOR_ERROR": 0,
+    "TASK_FAILURE": 0,
+    "TASK_SUCCESS": 20,
+    "TASK_TIMEOUT": 60
+  },
+  "replays": {
+    "closed-loop": "exact",
+    "counterfactual": "diverged",
+    "open-loop": "exact"
+  },
+  "sweep": {
+    "CANCELLED": 0,
+    "INFRASTRUCTURE_ERROR": 0,
+    "INVALID_SCENARIO": 0,
+    "NOT_EXECUTED": 0,
+    "POLICY_ERROR": 0,
+    "SIMULATOR_ERROR": 0,
+    "TASK_FAILURE": 0,
+    "TASK_SUCCESS": 128,
+    "TASK_TIMEOUT": 92
+  }
+}

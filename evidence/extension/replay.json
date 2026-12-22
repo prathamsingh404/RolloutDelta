@@ -1,0 +1,52 @@
+{
+  "fps": 20,
+  "frames": 220,
+  "height": 336,
+  "seconds": 11.0,
+  "sha256": "7ba678f54e55b0cc29aef935ba002ef6dcf6b063991a25ebc8663aa098b31967",
+  "streams": {
+    "00-clean": {
+      "changed_frames": [],
+      "match": {
+        "applied": true,
+        "contacts": true,
+        "geometry": true,
+        "image_hash": true,
+        "obs": true,
+        "q": true,
+        "state": true
+      },
+      "outcome": "TASK_SUCCESS",
+      "steps": 99
+    },
+    "00-delay": {
+      "changed_frames": [],
+      "match": {
+        "applied": true,
+        "contacts": true,
+        "geometry": true,
+        "image_hash": true,
+        "obs": true,
+        "q": true,
+        "state": true
+      },
+      "outcome": "TASK_TIMEOUT",
+      "steps": 220
+    },
+    "00-full": {
+      "changed_frames": [],
+      "match": {
+        "applied": true,
+        "contacts": true,
+        "geometry": true,
+        "image_hash": true,
+        "obs": true,
+        "q": true,
+        "state": true
+      },
+      "outcome": "TASK_TIMEOUT",
+      "steps": 220
+    }
+  },
+  "width": 1536
+}
