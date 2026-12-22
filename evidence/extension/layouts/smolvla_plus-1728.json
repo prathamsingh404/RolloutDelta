@@ -1,0 +1,82 @@
+{
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "allocated": 1278196224,
+  "bddl_sha256": "e1e790201a944e96a962a6e52b639c391d3f3fa947a98dffaddf1185ef239bf5",
+  "category": "success",
+  "checkpoint": "lerobot/smolvla_libero_plus",
+  "chunk": 50,
+  "commit": "9687798e5f464d87a822495b26a8b096e44f1c50",
+  "control_hz": 20,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "diagnosis": "success",
+  "digests": {
+    "config.json": "115fd566c7c30af3e0339b16d0ff39d4daca51a5ba28fec4d4fb874ac4d1b6d5",
+    "model.safetensors": "a67a056ab0761afa5f5efef8edd45065cef4494735231b7eeeb8328e71fcfb72",
+    "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "baff19e7eecb335520501039c8740b191c5f2aa84552df1a9c59ee4cbf29e63a",
+    "policy_preprocessor.json": "e8b34ecae72c87dc8c31961d70d95e59b3f4a6ff4e392a4e00dc87a75398d736",
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": "baff19e7eecb335520501039c8740b191c5f2aa84552df1a9c59ee4cbf29e63a"
+  },
+  "geometry_mismatches": 0,
+  "identity": "522edbdc0cbf2d9b73b5fcf17d675550c97de7776856d3df0fd8680661a6e159",
+  "init_sha256": "b70cb5ea731d852bec09c5b000aeac1b77542fab99bded07bb07d61714e6c3e0",
+  "initial_geometry": [
+    -0.0639014320823259,
+    0.20345985705565087,
+    0.8984038715812133,
+    0.07287702005692892,
+    0.21238385498363255,
+    0.9024995808477997,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_index": 0,
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "light_diffuse": [
+    [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ],
+    [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ]
+  ],
+  "native_replan": 50,
+  "objects": [
+    "akita_black_bowl_1",
+    "akita_black_bowl_2",
+    "cookies_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "plate_1",
+    "box_of_vegetable_juice__1_1",
+    "bottle_of_barbecue_sauce__2_1",
+    "wooden_cabinet_1",
+    "flat_stove_1"
+  ],
+  "outcome": "TASK_SUCCESS",
+  "physics_hz": 500.0,
+  "precision": "fp32",
+  "replan": 10,
+  "reserved": 2474639360,
+  "revision": "bb424c8a430f483a7e9aafb24a1a47f5c951eae5",
+  "rss": 3656392704,
+  "scenario": {
+    "env": "libero_spatial",
+    "factors": [],
+    "horizon": 220,
+    "initial_index": 0,
+    "policy": "smolvla_plus",
+    "seed": 74311,
+    "task": 0,
+    "variant": 1728
+  },
+  "seconds": 16.631060700005037,
+  "sha256": "b682a8295d30540e5542f4e7bcd7c8c7b53bb485b71b624ee7585c9e357f2c73",
+  "steps": 73,
+  "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+  "variant": 1728
+}

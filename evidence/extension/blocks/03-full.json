@@ -1,0 +1,79 @@
+{
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "allocated": 1271637504,
+  "category": "timeout",
+  "checkpoint": "lerobot/smolvla_libero",
+  "chunk": 50,
+  "commit": "a93706f8238dc4d446ac17a6d82a26f8baa9a5f3",
+  "control_hz": 20,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "diagnosis": "no_target_finger_contact",
+  "digests": {
+    "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+    "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "geometry_mismatches": 0,
+  "identity": "2f197b4a62a86e6cfda69692fde6a322d30c63e5f907832b14839c162a5b3a97",
+  "initial_geometry": [
+    -0.07499154926729505,
+    0.014961109881234554,
+    0.8984038715812133,
+    0.07160355689672762,
+    0.2003904279937954,
+    0.9024995808477997,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_index": 0,
+  "instruction": "pick up the black bowl from table center and place it on the plate",
+  "outcome": "TASK_TIMEOUT",
+  "physics_hz": 500.0,
+  "precision": "fp32",
+  "replan": 10,
+  "reserved": 1323302912,
+  "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+  "rss": 1326428160,
+  "scenario": {
+    "env": "libero_spatial",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "brightness",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.45
+      },
+      {
+        "duration": null,
+        "kind": "observation_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 8.0
+      },
+      {
+        "duration": null,
+        "kind": "occlusion",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": 0.35
+      }
+    ],
+    "horizon": 220,
+    "initial_index": 0,
+    "policy": "smolvla_contiguous",
+    "seed": 1965136462,
+    "task": 2
+  },
+  "seconds": 47.84027999999671,
+  "sha256": "c7c8fa8140c42fecf71671688521284332d4f101dadb32e30aab740dcbd88fd9",
+  "steps": 220,
+  "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+}

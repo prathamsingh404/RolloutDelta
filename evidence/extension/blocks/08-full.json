@@ -1,0 +1,80 @@
+{
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "allocated": 1271637504,
+  "category": "timeout",
+  "checkpoint": "lerobot/smolvla_libero",
+  "chunk": 50,
+  "commit": "91214c3c404aab24fd480f1a40a3d0e81307f672",
+  "control_hz": 20,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "diagnosis": "contact_without_lift",
+  "digests": {
+    "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+    "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "geometry_mismatches": 0,
+  "identity": "b9ec554a8f743410fac46a0c71b751b93e1412220e8a39f0cd117f51e7629c26",
+  "initial_geometry": [
+    -0.04720012034566131,
+    0.201079276471669,
+    0.8986660696252619,
+    0.0639992612784024,
+    0.194334941303656,
+    0.9024981394553362,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "initial_index": 3,
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "native_replan": 10,
+  "outcome": "TASK_TIMEOUT",
+  "physics_hz": 500.0,
+  "precision": "fp32",
+  "replan": 10,
+  "reserved": 1323302912,
+  "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+  "rss": 3353993216,
+  "scenario": {
+    "env": "libero_spatial",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "brightness",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": -0.45
+      },
+      {
+        "duration": null,
+        "kind": "observation_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 8.0
+      },
+      {
+        "duration": null,
+        "kind": "occlusion",
+        "requires": [],
+        "start": 0,
+        "unit": "fraction",
+        "value": 0.35
+      }
+    ],
+    "horizon": 220,
+    "initial_index": 3,
+    "policy": "smolvla_contiguous",
+    "seed": 130106562,
+    "task": 0
+  },
+  "seconds": 28.396044999994047,
+  "sha256": "0862284a455e8782f448a9d811a170a62fa6aad486c5d51cf5ea99e1d4554549",
+  "steps": 220,
+  "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+}

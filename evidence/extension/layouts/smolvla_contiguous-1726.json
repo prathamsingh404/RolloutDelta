@@ -1,0 +1,82 @@
+{
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "allocated": 1271637504,
+  "bddl_sha256": "3f7da83735b62de529ff54fbbf07f2bfed81807a0d8e07b43eefd17b7e54e8eb",
+  "category": "success",
+  "checkpoint": "lerobot/smolvla_libero",
+  "chunk": 50,
+  "commit": "ac1d671cbe74f431a9499ca7216e5e21525f9e8d",
+  "control_hz": 20,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "diagnosis": "success",
+  "digests": {
+    "config.json": "44ad85cc2dd848a2bfa57fbc827bf28947dd0b9fe77f2676ff69c688bc259084",
+    "model.safetensors": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor.json": "7beef33479fc22c9a45670154b3c7b909fb6d51dac3cd6db6f23376638b4ac11",
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "geometry_mismatches": 0,
+  "identity": "ce3fe8aa4bb6c3da854113aa38a39e50efa727ca1766162ba874edf131431217",
+  "init_sha256": "4b5180cf46aed81349fc4b371db3303618f9358526ec92c96e350eb8e4b73809",
+  "initial_geometry": [
+    -0.0639014320823259,
+    0.20345985705565087,
+    0.8984038715812133,
+    0.07287702005692892,
+    0.21238385498363255,
+    0.9024995808477997,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_index": 0,
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "light_diffuse": [
+    [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ],
+    [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ]
+  ],
+  "native_replan": 10,
+  "objects": [
+    "akita_black_bowl_1",
+    "akita_black_bowl_2",
+    "cookies_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "plate_1",
+    "box_of_yogurt__1_1",
+    "box_of_shampoo__1_1",
+    "wooden_cabinet_1",
+    "flat_stove_1"
+  ],
+  "outcome": "TASK_SUCCESS",
+  "physics_hz": 500.0,
+  "precision": "fp32",
+  "replan": 10,
+  "reserved": 1323302912,
+  "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+  "rss": 3548266496,
+  "scenario": {
+    "env": "libero_spatial",
+    "factors": [],
+    "horizon": 220,
+    "initial_index": 0,
+    "policy": "smolvla_contiguous",
+    "seed": 74311,
+    "task": 0,
+    "variant": 1726
+  },
+  "seconds": 89.25513529999444,
+  "sha256": "4033b61ac4e50cd2e04bb888e71f2a0b4494809cbfec362ad77c745cafb2c256",
+  "steps": 77,
+  "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+  "variant": 1726
+}

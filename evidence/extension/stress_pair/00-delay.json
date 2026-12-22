@@ -1,0 +1,89 @@
+{
+  "action": "relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
+  "allocated": 1276299264,
+  "bddl_sha256": "5e19880ebc844f86b89f63b172aab0b7a89f85b6e6955891f544f0ea7d0795d5",
+  "category": "timeout",
+  "checkpoint": "lerobot/smolvla_libero_plus",
+  "chunk": 50,
+  "commit": "91214c3c404aab24fd480f1a40a3d0e81307f672",
+  "control_hz": 20,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "diagnosis": "contact_without_lift",
+  "digests": {
+    "config.json": "115fd566c7c30af3e0339b16d0ff39d4daca51a5ba28fec4d4fb874ac4d1b6d5",
+    "model.safetensors": "a67a056ab0761afa5f5efef8edd45065cef4494735231b7eeeb8328e71fcfb72",
+    "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "baff19e7eecb335520501039c8740b191c5f2aa84552df1a9c59ee4cbf29e63a",
+    "policy_preprocessor.json": "e8b34ecae72c87dc8c31961d70d95e59b3f4a6ff4e392a4e00dc87a75398d736",
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": "baff19e7eecb335520501039c8740b191c5f2aa84552df1a9c59ee4cbf29e63a"
+  },
+  "geometry_mismatches": 0,
+  "identity": "248b1f411d0a679303e2c0a32f04295168b26ab548ba26aa13c5bcfaeadb2261",
+  "init_sha256": "27d5b81d739f969e40c72b6c88699e57a91ea61209946b21c593aae5990689cb",
+  "initial_geometry": [
+    -0.07499154926729502,
+    -0.004902230369900853,
+    0.8984038715812133,
+    0.0856237186109238,
+    0.19454053192512108,
+    0.9024997127829718,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_index": 4,
+  "instruction": "pick up the black bowl from table center and place it on the plate",
+  "light_diffuse": [
+    [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ],
+    [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ]
+  ],
+  "native_replan": 50,
+  "objects": [
+    "akita_black_bowl_1",
+    "akita_black_bowl_2",
+    "cookies_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "plate_1",
+    "wooden_cabinet_1",
+    "flat_stove_1"
+  ],
+  "outcome": "TASK_TIMEOUT",
+  "physics_hz": 500.0,
+  "precision": "fp32",
+  "replan": 10,
+  "reserved": 1327497216,
+  "revision": "bb424c8a430f483a7e9aafb24a1a47f5c951eae5",
+  "rss": 3418705920,
+  "scenario": {
+    "env": "libero_spatial",
+    "factors": [
+      {
+        "duration": null,
+        "kind": "observation_delay",
+        "requires": [],
+        "start": 0,
+        "unit": "steps",
+        "value": 8.0
+      }
+    ],
+    "horizon": 220,
+    "initial_index": 4,
+    "policy": "smolvla_plus",
+    "seed": 1824199590,
+    "task": 2,
+    "variant": 0
+  },
+  "seconds": 108.3645747000046,
+  "sha256": "eaaab939f0409fde206feb62e1b8b26bc9fbbcdd206affa48ad0e89d42fec040",
+  "steps": 220,
+  "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+  "variant": 0
+}
