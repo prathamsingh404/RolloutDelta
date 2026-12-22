@@ -6,7 +6,14 @@ Budget-aware failure reduction, replay and regression testing for simulated robo
 
 A robot times out after the cameras get darker, part of each image is covered and observations arrive late. Which changes can you remove and still reproduce the timeout? How often does the smaller case work on new seeds?
 
-**In the included SmolVLA experiment the answer changed with the seed.** The original failure replayed exactly. Eight steps of delay alone reproduced it on the search seed. On the two fresh seeds, that smaller case timed out once and succeeded once. That is too little evidence to certify a stable regression case.
+**An eight-step observation delay was enough to reproduce the timeout in 12 of 12 fresh matched blocks.** Both models completed every clean block. Each timed out in every delay-only block. The full three-factor stress also produced 12 timeouts on the reference model. In three blocks the contact or lift pattern changed when the other two factors were removed. A repeated terminal label can hide a different sequence of events.
+
+The pointwise 95% lower bound for timeout was 73.5% in each stressed reference arm. Protecting all three intervals together lowers that bound to 67.1%. Only the pointwise analysis clears the 70% threshold. The original two-seed pilot remains separate and inconclusive.
+
+**Explore the evidence** · [Matched results](#follow-up-on-two-checkpoints) · [Six-page report](output/pdf/RolloutDelta.pdf) · [Offline viewer](evidence/extension/trajectories.html) · [Raw trial index](evidence/extension/rows.json) · [Verification ledger](docs/CHECKPOINTS.md)
+
+![Measured timeout probabilities](evidence/extension/trajectories.png)
+
 
 RolloutDelta is a research prototype. Start with the [CPU failure bundle](evidence/bench/reduced), the [SmolVLA bundle](evidence/confirm/original), the [technical report](docs/REPORT.md) ([PDF](output/pdf/RolloutDelta.pdf)), [verification record](VERIFICATION_REPORT.md) or [learning guide](docs/learning_guide/00_learning_roadmap.md).
 
@@ -28,7 +35,7 @@ This project keeps the original case, records attempted simplifications, and tes
 | Environment | Controller | Scope |
 | --- | --- | --- |
 | push | servo, slow | MuJoCo velocity control of a slider pushing a free block. CPU, optional top camera. Slow is an intentional regression fixture. |
-| libero_spatial | smolvla, smolvla_contiguous | CUDA, LeRobot 0.4.4 and hf-libero 0.1.6. Tested task indices 0, 1, 2 at initialization 0. Others unqualified. |
+| libero_spatial | smolvla, smolvla_contiguous, smolvla_plus | CUDA, LeRobot 0.4.4 and hf-libero 0.1.6. Tested task indices 0, 1, 2 with sampled starts, and three object layouts on task 0. Other indices remain unqualified. |
 | synthetic | single, and, flaky, nonmonotone | Unit fixtures only. No physical trajectory. |
 
 The push policy observes block X. Visual changes affect the camera stream only. SmolVLA sees two images, eight state values and the instruction. Its 50-action prediction is consumed ten steps at a time. An observation disturbance between replans may never influence a command. See [adapter notes](research/upstream_compatibility.md).
@@ -49,7 +56,7 @@ flowchart LR
     I --> J[Regression corpus and JUnit]
 ```
 
-The runner owns one environment at a time. The VLA loader caches a single model and resets its action queue. Search accepts an executor callable, so algorithm tests use known truth tables without loading a GPU. [API and data dictionary](docs/API.md) · [source](src/rollout_delta) · [design choices](docs/DECISIONS.md).
+Each worker owns one environment at a time. The VLA loader caches a single model and resets its action queue. Search accepts an executor callable, so algorithm tests use known truth tables without loading a GPU. [API and data dictionary](docs/API.md) · [source](src/rollout_delta) · [design choices](docs/DECISIONS.md).
 
 ## Installation
 
@@ -114,7 +121,7 @@ rollout-delta replay --artifact evidence/bench/reduced --mode closed-loop
 rollout-delta replay --artifact evidence/bench/reduced --mode counterfactual --remove-perturbation action_delay
 ```
 
-Open loop feeds recorded applied commands. Closed loop re-runs the controller. Counterfactual reconstructs the initial conditions with one named factor removed. On push the first two restore the MuJoCo integration vector. LIBERO rebuilds the episode from the pinned start file, index and settling sequence. It cannot resume from a middle frame.
+Open loop feeds recorded applied commands. Closed loop re-runs the controller. Counterfactual reconstructs the initial conditions with one named factor removed. On push the first two restore the MuJoCo integration vector. LIBERO rebuilds the episode from the pinned start file, index and settling sequence. The specialized continuation experiment below also checks a mid-episode restart.
 
 Exact means equal recorded comparison signals including state, qpos, sampled contact counts and applied actions. Closed loop includes commands. RGB arrays or image hashes participate when recorded. Wall times are excluded. Within tolerance allows maximum absolute deviation of 1e-8 in each compared numeric array. Matching termination alone gives outcome_reproduced. Disagreement gives diverged. Changed model files or unsupported revisions can prevent comparison. The status is local to the tested stack.
 
@@ -158,7 +165,7 @@ rollout-delta regression run --reference configs/policies/reference.yaml --candi
 rollout-delta regression report runs/comparison
 ```
 
-Expect exit 1 for the intentional slow-controller regression. Case reports include matched raw rows, losses, recovered successes, exact McNemar p-values and conservative intervals for lost minus gained probability. Both discordance probabilities use exact bounds with a two-term correction. Equivalence requires both margins to clear. Latency increases are warnings. These are engineering settings, never safety standards. The existing VLA adapter has one revision, so distinct trained checkpoints have not been compared.
+Expect exit 1 for the intentional slow-controller regression. Case reports include matched raw rows, losses, recovered successes, exact McNemar p-values and conservative intervals for lost minus gained probability. Both discordance probabilities use exact bounds with a two-term correction. Equivalence requires both margins to clear. Latency increases are warnings. These are engineering settings, never safety standards. See the matched SmolVLA comparison below for distinct trained releases.
 
 ## Benchmark Methodology
 
@@ -187,13 +194,44 @@ The report command expects a complete CPU benchmark directory. The audit script 
 | 1 | success 114 | success 106 | timeout 220 |
 | 2 | success 92 | success 94 | timeout 220 |
 
-The combined condition adds eight observation steps of delay and masks the left 35% of both images. Task 0 saw all eight subsets. Delay alone and occlusion alone each failed on seed 4. Darkening plus occlusion succeeded. The original three-factor timeout replayed exactly in both modes. On fresh seeds 5 and 6 the clean arm succeeded twice, full stress timed out twice, and delay alone timed out once. The selected case's exact 95% interval is approximately [0.013, 0.987]. **VLA reduction remains inconclusive.**
+The combined condition adds eight observation steps of delay and masks the left 35% of both images. Task 0 saw all eight subsets. Delay alone and occlusion alone each failed on seed 4. Darkening plus occlusion succeeded. The original three-factor timeout replayed exactly in both modes. On fresh seeds 5 and 6 the clean arm succeeded twice, full stress timed out twice, and delay alone timed out once. The selected case's exact 95% interval is approximately [0.013, 0.987]. **The two-seed pilot remains inconclusive.**
 
 [All 15 search episodes](evidence/vla) · [Confirmation and replay](evidence/confirm) · [Regression results](evidence/bench/regression/report.json) · [Resource and replay plots](evidence/bench/execution.png)
 
 ### Upstream compatibility check
 
 The first implementation and LeRobot wrapper agreed on task-0 success but stopped at 74 and 73 controls respectively. The first state matched and the first command differed. With contiguous image tensors before the camera flip, the new smolvla_contiguous configuration matched all 73 state observations, commands and applied actions exactly. Both configurations use identical weights. This is one matched trajectory using the upstream wrapper and observation utility, with a shared policy loader. It does not establish parity for every task or every release. Repeating the nine matched episodes with contiguous inputs preserved every terminal outcome. Clean successes took 73, 115 and 93 controls. Darkened successes took 72, 105 and 95. All combined cases timed out at 220. The earlier failure bundles and all figures above retain the original input layout. [Control](evidence/upstream) · [Layout test](evidence/layout) · [Paired repeat](evidence/matched).
+
+### Follow-up on two checkpoints
+
+We locked the [transfer protocol](research/extension_protocol.md) before running new blocks. NumPy's default generator seeded with 74311 samples a spatial task from 0–2, an initialization index from 0–19 and a fresh 31-bit policy seed with replacement. Runs within a block share all three values and the initial simulator state after ten settling controls. A block is the sampling unit. Contiguous tensors align the camera contract with the upstream check above. We kept the original horizon and the 70% timeout threshold. An eight-control delay is 400 ms of **simulated** time. It delays images and proprioception together.
+
+| Model and condition | Completed | Timed out | Median steps | Analysis |
+| --- | ---: | ---: | ---: | --- |
+| SmolVLA LIBERO, clean | 12/12 | 0/12 | 88.5 | Planned control |
+| SmolVLA LIBERO, full stress | 0/12 | 12/12 | 220 | Planned original |
+| SmolVLA LIBERO, delay alone | 0/12 | 12/12 | 220 | Planned selection |
+| SmolVLA LIBERO Plus, clean | 12/12 | 0/12 | 93 | Planned comparison |
+| SmolVLA LIBERO Plus, delay alone | 0/12 | 12/12 | 220 | Exploratory comparison |
+| SmolVLA LIBERO, three Plus layouts | 3/3 | 0/3 | 77 | Separate scene check |
+| SmolVLA LIBERO Plus, three Plus layouts | 3/3 | 0/3 | 73 | Separate scene check |
+
+All 66 scheduled scenario records have valid trajectories. A session interruption left 11 reference and five candidate records on disk. Those records passed identity and digest checks before restart. The original in-flight calls did not leave completed outcomes. This table counts complete blocks, excluding incomplete attempts, the 22 short cost probes, playback and a separate deliberate process failure. Reported commits identify the Git HEAD at write time. Some long runs overlapped source development. The stored inputs, raw arrays, hashes and measured versions are the evidence for each row.
+
+**Failure retention.** The exact two-sided 95% timeout interval is [0, 0.2646] for clean and [0.7354, 1] for both stressed reference arms. Bonferroni protection for all three yields [0, 0.3290] and [0.6710, 1]. This supports pointwise retention for a selected disturbance on this mixture. The simultaneous decision remains inconclusive. No additional samples were appended to change the decision.
+
+**Policy comparison.** Both paired analyses have no discordant outcomes. The exact McNemar p-value is 1 by convention. The conservative interval for the difference in success probabilities is about −30.6 to +30.6 percentage points. Neither equivalence nor a winner is established. The second model uses its own normalizer and camera names. Its native 50-action execution setting was overridden to match ten actions per prediction. Comparing both native schedules would answer a different question.
+
+**Physical checks.** The separate scorer reads MuJoCo body poses and bowl–plate contacts. It checks the 3 cm horizontal condition and relative height after each control. It agreed with the native goal on all 10,550 follow-up controls. The diagnostic lift threshold is 4 cm above the settled bowl height. Finger contact, contact with a different bowl and lowering after a lift are descriptive events. A verified grasp is a stronger claim. Only 9/12 full and reduced pairs matched at the diagnostic level.
+
+![Measured events and the original removal path](evidence/extension/signals.png)
+
+**Replay.** On block 00 with delay, open loop repeated physical state and termination while an image hash differed at zero-based step 30. Closed loop was exact. Removing delay changed the trajectory at step 1 and restored success at control 99. A separate movie verification also detected a camera discrepancy in its first run. The second render matched all source image hashes before encoding. The code retains both observations. Treat an encoded video as a visualization.
+
+**Recovery.** The three-factor case resumed in a separate process at control boundary 37. It reconstructed hidden controller history from recorded commands, verified the prefix and restored integration state, three queued actions, RNG streams and model identity. All 220 states and controls compared exactly, including the 183-control continuation. A separate worker exited with code 47 during sampling. The scheduler recorded an infrastructure error, spent a second start and completed a clean task. No task failure was attributed to the crash.
+
+[Quantitative summary](evidence/extension/summary.json) · [Recovery evidence](evidence/extension/history.json) · [Replays](evidence/extension/replay_transfer.json) · [Movie discrepancy](evidence/extension/movie_attempt1.json) · [Final frame checks](evidence/extension/replay.json) · [Systems data](evidence/extension/systems.json) · [Probe timings](evidence/extension/probes.json)
+
 
 ## Hardware Requirements
 
@@ -225,17 +263,75 @@ python scripts/check_layout.py
 
 The [checkpoint](https://huggingface.co/lerobot/smolvla_libero/tree/1611e7bf8e0769ca05e39c7604fdee32a96dd82d) is restored strictly from local safetensors. See scripts/fetch.py for processor and asset revisions. No checkpoint or simulator assets are committed. The recorded initializations, actions and image digests support verification without video.
 
+### Inspect the new study without a GPU
+
+Run these in the CPU environment at the repository root. The viewer is a self-contained HTML file. Open the checked-out copy in a browser. Pick a block, compare horizontal distance, bowl rise, finger contact or gripper command, then play or scrub the trajectory. Ended episodes show a dash. No tracking service or server is involved.
+
+```powershell
+python scripts/extension.py evidence/extension --verify
+python scripts/viewer.py evidence/extension runs/trajectories.html
+python scripts/warehouse.py runs/results.sqlite
+python scripts/materialize.py evidence/extension runs/transfer
+rollout-delta corpus validate --corpus runs/transfer
+```
+
+The first command checks scenario identities, SHA256, matched starts, geometric transitions and the stored statistical decisions. The [database schema](docs/TABLES.md) describes twelve tables. Materialization converts all twelve selected reference episodes to portable corpus entries. Their bundle creation metadata reflects the packaging environment. Each metadata record retains its originating block and recorded commit. Running `python scripts/signals.py` regenerates the published event chart and systems measurements locally.
+
+### Recreate the GPU study
+
+Complete the optional Windows setup through `scripts/fetch.py`. Read the [dependency report](docs/DEPENDENCIES.md) before running. The [second checkpoint](https://huggingface.co/lerobot/smolvla_libero_plus/tree/bb424c8a430f483a7e9aafb24a1a47f5c951eae5) is downloaded as data only. The two Plus data scripts read [pinned task definitions](https://github.com/sylvestf/LIBERO-plus/tree/4976dc30028e805ff8094b55501d532c48fec182) and selected model directories from the [official asset archive](https://huggingface.co/datasets/Sylvest/LIBERO-plus/tree/dd2bd61b7d9a6fef1abc52d606e983b41886a149). They require network access and HTTP range support. No upstream Python is fetched for execution.
+
+```powershell
+$robot = ".\.robot\Scripts\python.exe"
+$env:LIBERO_CONFIG_PATH = "$PWD\.libero"
+$env:HF_HOME = "$PWD\.hf"
+& $robot scripts/fetch_plus.py
+& $robot scripts/fetch_variants.py
+& $robot scripts/plus_assets.py
+$env:HF_HUB_OFFLINE = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+& $robot scripts/layout_trials.py --check
+& $robot scripts/blocks.py runs/blocks
+& $robot scripts/blocks.py runs/candidate --candidate
+& $robot scripts/layout_trials.py
+& $robot scripts/stress_pair.py
+& $robot scripts/profile_robot.py runs/probes.json
+& $robot scripts/continuation.py runs/continuation
+& $robot scripts/continuation.py runs/continuation --restore
+& $robot scripts/replay_transfer.py runs/transfer runs/replay_transfer.json
+& $robot scripts/movie.py runs runs/replay.mp4
+```
+
+Use `python scripts/device_sample.py` in a second CPU terminal during the GPU workload to sample whole-device power. Then run `python scripts/extension.py runs` to compute your own summary. Preserve the original evidence tree. Use a fresh directory for a new study. Repeating a block command in an existing run skips hash-matched records. The scene adapter uses native object layouts 1726–1728 and the original task-0 instruction under hf-libero. It does not replace the upstream Plus benchmark. A Plus scene fixes the initial state.
+
+For the optional worker fault test, `& $robot scripts/gpu_recovery.py runs/recovery` intentionally exits its first child inside policy sampling and budgets one retry. Use a dedicated output directory. The output contains the failed attempt and successful replacement if recovery worked.
+
+### Running bounded jobs
+
+```powershell
+rollout-delta discover --config configs/experiments/stress.yaml --workers 2 --jobs 4 --max-rollouts 6 --timeout 60 --retries 1 --output runs/pool
+rollout-delta experiment verify --id runs/pool
+```
+
+The coordinator serializes local ownership with SQLite. This example leaves two spare starts for retries. The time limit includes process startup. Only one isolated worker may own a CUDA job in a queue. For interrupted reduction, repeat the original `reduce` command with the same options and `--resume`. SQLite stores each charged start before launching it. Completed trials reconstruct the deterministic search prefix. Interrupted starts and downtime consume budget. An ordinary completed bundle is never overwritten. Use `--groups` with a JSON object mapping factor names to group names for hierarchical reduction, and `--weights` with positive costs for a weighted objective.
+
+### Hardware in the follow-up
+
+The largest process-level CUDA allocator peaks were 1,278,196,224 bytes allocated and 2,474,639,360 reserved. The largest end-of-episode RSS was 3,714,183,168 bytes. A [120-second device sample](evidence/extension/device.csv) with 110 observations during overlapping work reached 4,831 MiB, averaged 60.0 W and integrated to approximately 2.00 Wh. This sample cannot be attributed to an individual model or extrapolated to the complete experiment. Episode timers include cold starts. The warm probes are separate from the rates in the table.
+
+
 ## Limitations
 
-One model, three tasks and very few independent draws. No LIBERO-Plus adapter, arbitrary mid-episode recovery, physical hardware validation, semantic target changes, distributed scheduling, learned failure classifier or causal identification. The CPU push family is purpose-built. Its timings include concurrent GPU work on the same laptop. Checksums detect accidental changes and do not authenticate a maliciously rewritten bundle. See [limitations](docs/LIMITATIONS.md) and [checkpoint coverage](docs/CHECKPOINTS.md).
+Two checkpoints of one policy family, three spatial tasks and a custom horizon constrain the interpretation. The selected timeout test cannot establish a causal mechanism or a physical safety boundary. Frame-level differences may occur even on one machine. The partial Plus adapter, local process isolation and prefix-based restart each cover a specific subset of operations. The dependency scan returned unresolved advisories. Read the [limitations](docs/LIMITATIONS.md), [dependency findings](docs/DEPENDENCIES.md) and [checkpoint ledger](docs/CHECKPOINTS.md).
 
 ## Related Work
 
-The closest methodological overlap is [Valle et al. on flaky cyber-physical executions](https://arxiv.org/abs/2607.25695). See also [classical delta debugging](https://www.st.cs.uni-saarland.de/papers/tse2002/), [LIBERO-MOR](https://arxiv.org/abs/2611.28867), [LIBERO-Plus](https://arxiv.org/abs/2510.13626), [Gauntlet](https://github.com/mhussainahmad/gauntlet), [RoboGate's correction](https://www.robogate.io/paper) and [AllenAI's harness](https://github.com/allenai/vla-evaluation-harness). Prior work already covers important parts of this workflow. No first-of-kind claim is made. [Research register](research/README.md).
+The closest methodological overlap is [Valle et al. on flaky cyber-physical executions](https://arxiv.org/abs/2607.25695). See also [classical delta debugging](https://www.st.cs.uni-saarland.de/papers/tse2002/), [LIBERO-MOR](https://arxiv.org/abs/2611.28867), [LIBERO-Plus](https://arxiv.org/abs/2510.13626), [Gauntlet](https://github.com/mhussainahmad/gauntlet), [RoboGate's correction](https://www.robogate.io/paper) and [AllenAI's harness](https://github.com/allenai/vla-evaluation-harness). Prior work already covers important parts of this workflow. No first-of-kind claim is made. [Research register](research/README.md) · [Follow-up comparisons](research/extension_review.md).
 
 ## Roadmap
 
-Expand fresh initializations before expanding models. Match the upstream horizon, qualify an additional checkpoint, measure uncertainty across tasks, and add a separate adapter for validated LIBERO-Plus tasks. See the [integration proposal](research/contribution_opportunities.md).
+Requalify an updated robotics stack, run the same render checks on another machine and predeclare a wider task study with native replanning schedules and a primary uncertainty target. See the [integration proposal](research/contribution_opportunities.md).
 
 ## Contributing
 
