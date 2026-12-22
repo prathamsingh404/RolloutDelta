@@ -348,3 +348,11 @@ Cite Pratham Singh, RolloutDelta, experimental software, version 0.1.0. Include 
 ## License
 
 [MIT](LICENSE) for the original project code. Third-party software, pretrained models and assets have their own terms. See [release notes](docs/RELEASE.md).
+
+## Maintaining the evaluation
+
+If you change the reducer, start with `python -m pytest tests/test_journal.py tests/test_replay.py -q`. A resumed reduction must recover the same scenario, terminal outcome and trial-specific evidence directory. Changing the journal pointer to a different trial should stop the run before the loader reads that bundle.
+
+For the full local check, run `ruff format --check src scripts tests`, `ruff check src scripts tests`, `mypy src` and `python -m pytest -q`. The latest local run passed 86 tests, including three new journal integrity cases. The earlier 83-test count refers to the published experiment revision. Linux CI exports coverage XML alongside the test report. Windows exercises non-graphics paths.
+
+[Dependency review](.github/workflows/dependencies.yml) runs on pull requests that change dependency declarations or the audit workflow. You can also launch it manually. The two study locks have known findings. Review the JSON output and [compatibility constraints](docs/DEPENDENCIES.md) before upgrading. See [SECURITY.md](SECURITY.md) for reporting instructions.
