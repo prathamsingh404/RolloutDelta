@@ -356,3 +356,7 @@ If you change the reducer, start with `python -m pytest tests/test_journal.py te
 For the full local check, run `ruff format --check src scripts tests`, `ruff check src scripts tests`, `mypy src` and `python -m pytest -q`. The latest local run passed 86 tests, including three new journal integrity cases. The earlier 83-test count refers to the published experiment revision. Linux CI exports coverage XML alongside the test report. Windows exercises non-graphics paths.
 
 [Dependency review](.github/workflows/dependencies.yml) runs on pull requests that change dependency declarations or the audit workflow. You can also launch it manually. The two study locks have known findings. Review the JSON output and [compatibility constraints](docs/DEPENDENCIES.md) before upgrading. See [SECURITY.md](SECURITY.md) for reporting instructions.
+
+## Reading the replay controls
+
+The latest local check passed 86 tests. A fresh nominal run returned TASK_SUCCESS. Closed-loop replay of `evidence/bench/reduced` reproduced TASK_TIMEOUT exactly at 60 steps, and reference-against-reference regression reported zero failures. These controls verify execution and replay. They do not increase the sample size of the transfer study.
