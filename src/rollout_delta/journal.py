@@ -48,7 +48,7 @@ def persistent(
         if key != prev:
             raise ValueError("different reduction request")
         rows = db.execute(
-            "SELECT identity,result,witness FROM draws WHERE result IS NOT NULL ORDER BY id"
+            "SELECT id,identity,result,witness FROM draws WHERE result IS NOT NULL ORDER BY id"
         ).fetchall()
         lost = db.execute("SELECT count(*) FROM draws WHERE result IS NULL").fetchone()[
             0
@@ -57,14 +57,23 @@ def persistent(
         def record(case):
             nonlocal index
             if index < len(rows):
-                identity, raw, w = rows[index]
+                row, identity, raw, w = rows[index]
                 if case.identity != identity:
                     raise ValueError("trial prefix mismatch")
                 r = json.loads(raw)
                 ep = Episode(case, r["outcome"], r["category"], info=r["info"])
                 if w:
+                    if (
+                        w != f"witness-{row}"
+                        or (out / w).resolve().parent != out.resolve()
+                    ):
+                        raise ValueError("invalid witness path")
                     ep = read(out / w)
-                    if ep.scenario != case or ep.category != r["category"]:
+                    if (
+                        ep.scenario != case
+                        or ep.category != r["category"]
+                        or ep.outcome != r["outcome"]
+                    ):
                         raise ValueError("witness mismatch")
             else:
                 if index + lost >= limit:

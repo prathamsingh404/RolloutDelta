@@ -25,3 +25,16 @@ def test_recover(tmp_path):
     assert w and calls[2] == calls[3]
     with pytest.raises(ValueError):
         persistent(*args, groups={"gain": "control"})
+
+
+@pytest.mark.parametrize("invalid", ["../outside", "witness-999", "C:/unrelated"])
+def test_reject_changed_witness(tmp_path, invalid):
+    import sqlite3
+
+    s = Scenario.read("evidence/bench/original/scenario.yaml")
+    args = (tmp_path, s, "timeout", "ddmin", 2, 600, Oracle(2, 4))
+    persistent(*args)
+    with sqlite3.connect(tmp_path / "trials.sqlite") as db:
+        db.execute("UPDATE draws SET witness=? WHERE id=1", (invalid,))
+    with pytest.raises(ValueError, match="invalid witness path"):
+        persistent(*args)
