@@ -4,4 +4,5 @@ Retest the previously selected eight-step delay against clean and full stress. U
 Secondary comparison uses the second official checkpoint with its own normalizer and ten executed actions per prediction to match the first policy on the same 12 clean blocks. Record this override separately from its default 50. Test both on a small pinned subset of LIBERO-Plus, keeping its native variants separate. Summarize exact paired discordance, no broad ranking. Record task events using direct body poses and contact pairs. No conclusions about real robot safety.
 
 ## Exploratory addition after clean candidate observations
-Apply the same eight-step action delay to all 12 candidate blocks. Compare via the existing paired Gates decision with default margins. Keep this comparison separate from the planned three-arm confirmation. No selection by clean success.
+Apply the same eight-step observation delay to all 12 candidate blocks. Compare via the existing paired Gates decision with default margins. Keep this comparison separate from the planned three-arm confirmation. No selection by clean success.
+
