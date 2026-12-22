@@ -1,4 +1,29 @@
-# Verification ledger
+# Follow-up checkpoint on 22 December 2026
+
+The original ledger below describes the first release. This table supersedes its status where new evidence exists. The [verification log](../VERIFICATION_REPORT.md) and [current limitations](LIMITATIONS.md) define the boundary.
+
+| Gate | Follow-up decision | Executed evidence |
+| --- | --- | --- |
+| 00 | Local pass | CPU wheel, CUDA, real MuJoCo and offscreen rendering |
+| 01 | Targeted review | [Twenty paper inspections and twelve descriptions](../research/extension_review.md), fifteen code interfaces, prior screens. Private products and founder histories remain partially observable |
+| 02 | Pass | Legacy scenario identities, layout constraints, explicit processor hashes and zero controls |
+| 03 | Pass for sampled starts | Recomputed 10,550 post-control predicates plus initial conditions, including three object layouts |
+| 04 | Local pass | Two pinned SmolVLA checkpoints with their normalizers. Plus ran at matched replan 10 |
+| 05 | Local pass | 96 CPU timing rows, 22 CUDA probes, three Plus layouts and 14 intervention tests |
+| 06 | Conditional | 12/12 full and 12/12 selected timeouts clear pointwise bounds only. Three-arm decision inconclusive |
+| 07 | Mixed | Full-state continuation exact, delay-only camera mismatch on a separate playback preserved |
+| 08 | Scoped pass | Matched task starts, original and Plus models, native object data via a compatibility adapter |
+| 09 | Local pass | CPU reproduction and locked transfer protocol, exploratory delay comparison separately identified |
+| 10 | Functional pass | Controller regression and trained pair. Neither trained comparison resolves equivalence |
+| 11 | Measured | Allocator, process memory, power sample and pipeline timing, with overlapping workloads |
+| 12 | Experimental | Wheel verified. Dependency advisories, single-host qualification and lack of external review remain release risks |
+
+## Engineering checklist evidence
+
+The install, schema, simulator, pretrained model, nominal and disturbance criteria map to gates 00–05. The five reduction requirements map to 06 and the CPU repeat. The three replay requirements map to 07. Corpus and comparison map to 10. Trial, plot, resource and prior-work evidence map to 01, 09 and 11. Tests, installation, README, the five audit passes and learning guide map to 12. The audit passes are self-reviews. This ledger does not confer production approval.
+
+
+## Historical pilot ledger
 
 | Gate | Status | Evidence and scope |
 | --- | --- | --- |

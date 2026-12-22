@@ -1,4 +1,26 @@
-# Local verification record
+# Verification on 22 December 2026
+
+Windows x64, CPython 3.11.16. See the [test output](evidence/extension/tests.txt), [measured extension](evidence/extension/summary.json), [dependency review](docs/DEPENDENCIES.md) and [qualification limits](docs/LIMITATIONS.md).
+
+| Workload | Observed result |
+| --- | --- |
+| Local pytest with coverage | 83 passed. CPU statement coverage 68%, including optional modules. CUDA work ran outside coverage |
+| Static analysis | Ruff clean, mypy clean over 24 library files |
+| Clean installation | Built a wheel, installed with requirements.lock into a new Python 3.11 environment, cleared PYTHONPATH, checked the import came from site-packages and checked all 28 installed packages with uv |
+| CLI from the wheel | doctor, scenario validation, clean and stressed tasks, experiment verification, isolated two-worker discovery, statistical reduction, closed-loop replay, legacy GPU artifact validation, matched reference regression and extension verification all passed |
+| CPU reproduction | Ten methods repeated, summary identical after excluding elapsed seconds. Old evidence verified by scripts/audit.py |
+| Trained models | 66 complete matched records across the transfer protocol and additions. See the README for interruptions. All 10,550 post-control predicates agreed with the separate score |
+| Intervention checks | 96 push timing rows and 22 short VLA probes. All VLA probes preserved the initial state, each treatment changed applied controls and the final unperturbed repetitions matched |
+| Recovery | CLI corpus validated twelve selected bundles. Episode and reduction interruptions, hard child exit, timeout and exclusive ownership were exercised. GPU worker exit 47 consumed a start. Its replacement reached the goal |
+| Replay | Closed loop and separate continuation exact. One open-loop case matched physics with an image difference. The factor removal restored success. Both movie verification attempts are retained |
+| Reporting | Verified 12 SQLite tables and foreign keys. Tested HTML in headless Chrome including block, metric, toggle, playback, 380 px viewport width and desktop rendering. Re-rendered six PDF pages and inspected layout. Decoded 220 frames in the local movie |
+| Dependencies | Scanner completed with findings. No security clearance. See the dependency document for version conflicts |
+| Git history | scripts/history_check.py inspects reachable blobs for selected credential formats and weight or executable file types. This pattern screen cannot certify that all sensitive data is absent |
+
+All direct reproduction commands are in [the README](README.md). Use fresh output directories. The generated media and local SQLite files are reproducible outputs. The source arrays are kept in Git. The README documents the original two-seed result and the independent extension separately.
+
+## Historical pilot verification
+
 
 Windows x64, CPython 3.11.16. See evidence/tests.txt for the final unit and integration output, evidence/bench/hardware.json for the CPU environment, robot.lock for accelerator dependencies and docs/audits for five focused passes. Test coverage is CPU-only and includes unexecuted optional branches. It is not a release percentage.
 

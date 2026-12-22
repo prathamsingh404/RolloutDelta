@@ -5,3 +5,5 @@
 4. §§6.8, 6.10–11 and phases 7–9. Reduction, diagnosis and regression.
 5. §§6.14–16, 9–19 and phases 10–12. Experiments, packaging, audit, learning and upstream proposal.
 See docs/CHECKPOINTS.md for acceptance evidence. Original briefs are local inputs and excluded from publication.
+
+The second pass covered fresh independent starts, matched checkpoints, native object data, independent geometry, recovery, an evidence index, additional research and clean-package verification. Gate decisions superseding the pilot appear at the top of docs/CHECKPOINTS.md.
