@@ -47,6 +47,21 @@ def load(plus=False):
             "model.safetensors": "a67a056ab0761afa5f5efef8edd45065cef4494735231b7eeeb8328e71fcfb72",
         }
     digests = {k: digest(root / k) for k in expected}
+    processor = {
+        "added_tokens.json": "74135b8664b56088c0006f1c8e848d79a8eba003411f72ebf1dc2ee96227be3a",
+        "chat_template.json": "9bc4f36b8d064f824368648472a4a09268c4bbf9bf930f04fae47f1f596dae92",
+        "config.json": "ea6bc1237e96247f6258de3e202e2e62b93d6f386dc47e7b36b5588bf3a15e17",
+        "generation_config.json": "34835060c9f0f74d1acb456cc72ca32746d3843d9eb5f578f9cbffac1d2eb840",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "preprocessor_config.json": "149e315d9410368e5491455bb06e0f763426e9e56cca731c13b24404a29b6374",
+        "processor_config.json": "f3ad45028447b3562b4752be0d5916d6806c1ef589091a469608dcf0faa1737c",
+        "special_tokens_map.json": "2dfea2a426162316ff1567c82bc6d36d9690cd9f90455f075c77daca78b45c60",
+        "tokenizer.json": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a",
+        "tokenizer_config.json": "8b262ec2acb7773caac7b1e59edf921671cdb4c7c815a9c714242540d3fcb531",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+    }
+    if any(digest(Path(".processor") / k) != val for k, val in processor.items()):
+        raise PolicyError("tokenizer and processor files differ")
     if digests != expected:
         raise PolicyError("checkpoint or normalization mismatch")
     cfg = PreTrainedConfig.from_pretrained(root)
@@ -295,6 +310,7 @@ def libero(s, actions=None, checkpoint=None, video=None):
                 replan=10,
                 action="relative OSC pose xyz and axis-angle plus gripper, normalized [-1,1]",
                 precision="fp32",
+                processor_revision="4cde9d208e19519c36917aa170fffc7e381aa0ad",
                 checkpoint="lerobot/smolvla_libero_plus"
                 if plus
                 else "lerobot/smolvla_libero",

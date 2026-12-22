@@ -46,6 +46,32 @@ def compare(a, b, mode, tol=1e-8):
             np.sqrt(np.mean(delta[:, : 1 if a.scenario.env == "push" else 7] ** 2))
         )
     }
+    metrics.update(
+        first_divergence_s=float(diff[0] / a.info["control_hz"])
+        if len(diff) and "control_hz" in a.info
+        else None,
+        contact_count_disagreements=int(
+            np.count_nonzero(a.arrays["contacts"][:n] != b.arrays["contacts"][:n])
+        ),
+    )
+    if a.scenario.env == "libero_spatial":
+        from scipy.spatial.transform import Rotation
+
+        x, y = [ep.arrays["obs"][:n] for ep in (a, b)]
+        metrics["observed_eef_position_m"] = float(
+            np.linalg.norm(x[:, :3] - y[:, :3], axis=1).max()
+        )
+        metrics["observed_eef_rotation_rad"] = float(
+            (Rotation.from_rotvec(x[:, 3:6]).inv() * Rotation.from_rotvec(y[:, 3:6]))
+            .magnitude()
+            .max()
+        )
+        if "geometry" in a.arrays and "geometry" in b.arrays:
+            metrics["bowl_displacement_m"] = float(
+                np.linalg.norm(
+                    a.arrays["geometry"][:n, :3] - b.arrays["geometry"][:n, :3], axis=1
+                ).max()
+            )
     if a.scenario.env == "push":
         metrics["block_displacement_m"] = float(
             np.linalg.norm(delta[:, 1:4], axis=1).max()

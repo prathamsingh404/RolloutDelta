@@ -228,6 +228,17 @@ def read(path):
         a["image_hash"].shape != (n, 32) or not env["metadata"].get("digests")
     ):
         raise ValueError("missing image or policy provenance")
+    if dim == 7 and "geometry" in a:
+        from .geometry import score
+
+        geometry = a["geometry"]
+        if (
+            geometry.shape != (n, 9)
+            or score(env["metadata"]["initial_geometry"])
+            or any(map(score, geometry[:-1]))
+            or score(geometry[-1]) != (v["outcome"] == "TASK_SUCCESS")
+        ):
+            raise ValueError("spatial transition mismatch")
     if dim == 1 and (a["q"][:-1, 1] >= 0.22).any():
         raise ValueError("goal already satisfied")
     events = [json.loads(x) for x in (p / "events.jsonl").read_text().splitlines()]

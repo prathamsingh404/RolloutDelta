@@ -28,6 +28,7 @@ def spatial_frame(env):
 
 
 def score(row):
+    row = np.asarray(row)
     return bool(
         row[6] and row[2] >= row[5] and np.linalg.norm(row[:2] - row[3:5]) < 0.03
     )

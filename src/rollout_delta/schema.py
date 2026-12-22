@@ -38,10 +38,11 @@ CAPS = {
         families=["visual", "temporal", "language", "control"],
         state_capture=True,
         state_restore=False,
+        prefix_restore=True,
         object_tracking=True,
         contact_tracking=True,
         deterministic_reset=False,
-        policy_state_serialization=False,
+        policy_state_serialization=True,
     ),
     "synthetic": dict(
         families=sorted({v[3] for v in FACTORS.values()}),
