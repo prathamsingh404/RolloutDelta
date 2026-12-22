@@ -1,0 +1,14 @@
+{
+  "experiments": 2,
+  "policies": 2,
+  "scenarios": 66,
+  "perturbations": 60,
+  "episodes": 66,
+  "episode_metrics": 66,
+  "failure_events": 36,
+  "artifact_manifests": 66,
+  "replay_attempts": 3,
+  "reduction_candidates": 152,
+  "reduction_decisions": 152,
+  "regression_comparisons": 2
+}

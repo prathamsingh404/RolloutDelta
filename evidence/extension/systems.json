@@ -1,0 +1,464 @@
+{
+  "blocks/00-clean": {
+    "bytes": 82561,
+    "policy_pipeline_p95_ms": 628.6331199982669,
+    "seconds_outside_step_timers": 93.37610210002458,
+    "sim_p95_ms": 36.280370000895346,
+    "steps_per_wall_second": 0.8870975563655976
+  },
+  "blocks/00-delay": {
+    "bytes": 169553,
+    "policy_pipeline_p95_ms": 690.8398300003682,
+    "seconds_outside_step_timers": 3.3979776999949536,
+    "sim_p95_ms": 37.08873500036133,
+    "steps_per_wall_second": 8.141962849748822
+  },
+  "blocks/00-full": {
+    "bytes": 172289,
+    "policy_pipeline_p95_ms": 634.0363499979502,
+    "seconds_outside_step_timers": 3.3830322999674536,
+    "sim_p95_ms": 38.77386499934801,
+    "steps_per_wall_second": 8.378815447859871
+  },
+  "blocks/01-clean": {
+    "bytes": 58041,
+    "policy_pipeline_p95_ms": 643.3423000016774,
+    "seconds_outside_step_timers": 3.3086841000294953,
+    "sim_p95_ms": 31.541174999802024,
+    "steps_per_wall_second": 6.926658678648874
+  },
+  "blocks/01-delay": {
+    "bytes": 154762,
+    "policy_pipeline_p95_ms": 1048.0742900008408,
+    "seconds_outside_step_timers": 6.501716700015095,
+    "sim_p95_ms": 70.26397999979959,
+    "steps_per_wall_second": 5.102534834471597
+  },
+  "blocks/01-full": {
+    "bytes": 155928,
+    "policy_pipeline_p95_ms": 809.095669999442,
+    "seconds_outside_step_timers": 3.8918894000053115,
+    "sim_p95_ms": 71.00463500246406,
+    "steps_per_wall_second": 6.103712665351732
+  },
+  "blocks/02-clean": {
+    "bytes": 66864,
+    "policy_pipeline_p95_ms": 1430.739070001801,
+    "seconds_outside_step_timers": 5.833920300010504,
+    "sim_p95_ms": 75.94723000147496,
+    "steps_per_wall_second": 3.582358691915591
+  },
+  "blocks/02-delay": {
+    "bytes": 157139,
+    "policy_pipeline_p95_ms": 1471.6950949987222,
+    "seconds_outside_step_timers": 5.331941499996901,
+    "sim_p95_ms": 72.30623500181532,
+    "steps_per_wall_second": 4.009630973212423
+  },
+  "blocks/02-full": {
+    "bytes": 164143,
+    "policy_pipeline_p95_ms": 1438.0962000013824,
+    "seconds_outside_step_timers": 4.971686499997304,
+    "sim_p95_ms": 92.91723999813256,
+    "steps_per_wall_second": 3.9777411463578156
+  },
+  "blocks/03-clean": {
+    "bytes": 74012,
+    "policy_pipeline_p95_ms": 1181.9825750018936,
+    "seconds_outside_step_timers": 4.093798999991122,
+    "sim_p95_ms": 53.89784999933908,
+    "steps_per_wall_second": 4.859596326939985
+  },
+  "blocks/03-delay": {
+    "bytes": 170363,
+    "policy_pipeline_p95_ms": 826.0351499964598,
+    "seconds_outside_step_timers": 75.8589998999596,
+    "sim_p95_ms": 51.827740002408966,
+    "steps_per_wall_second": 2.0531066303941796
+  },
+  "blocks/03-full": {
+    "bytes": 181289,
+    "policy_pipeline_p95_ms": 1375.2580700002,
+    "seconds_outside_step_timers": 3.668021100031183,
+    "sim_p95_ms": 69.78136999859993,
+    "steps_per_wall_second": 4.598635292268672
+  },
+  "blocks/04-clean": {
+    "bytes": 87738,
+    "policy_pipeline_p95_ms": 884.0870750002068,
+    "seconds_outside_step_timers": 4.672910299974319,
+    "sim_p95_ms": 53.926830002455965,
+    "steps_per_wall_second": 5.620713305511689
+  },
+  "blocks/04-delay": {
+    "bytes": 155055,
+    "policy_pipeline_p95_ms": 858.5370800010421,
+    "seconds_outside_step_timers": 3.816242600019905,
+    "sim_p95_ms": 45.64582500206594,
+    "steps_per_wall_second": 6.90346163477327
+  },
+  "blocks/04-full": {
+    "bytes": 155811,
+    "policy_pipeline_p95_ms": 820.862625002337,
+    "seconds_outside_step_timers": 3.796140900012688,
+    "sim_p95_ms": 47.39707999760867,
+    "steps_per_wall_second": 6.919448700472919
+  },
+  "blocks/05-clean": {
+    "bytes": 64219,
+    "policy_pipeline_p95_ms": 746.290474997295,
+    "seconds_outside_step_timers": 3.745725900080288,
+    "sim_p95_ms": 36.74634999879345,
+    "steps_per_wall_second": 6.051962371889836
+  },
+  "blocks/05-delay": {
+    "bytes": 178005,
+    "policy_pipeline_p95_ms": 749.933384999167,
+    "seconds_outside_step_timers": 3.4491461000798154,
+    "sim_p95_ms": 43.629300003522076,
+    "steps_per_wall_second": 7.7699024753973545
+  },
+  "blocks/05-full": {
+    "bytes": 176442,
+    "policy_pipeline_p95_ms": 714.7630849984124,
+    "seconds_outside_step_timers": 3.2949898000370013,
+    "sim_p95_ms": 36.739305000810404,
+    "steps_per_wall_second": 7.966019971404748
+  },
+  "blocks/06-clean": {
+    "bytes": 82474,
+    "policy_pipeline_p95_ms": 790.5264250042817,
+    "seconds_outside_step_timers": 3.7606884999986505,
+    "sim_p95_ms": 57.31943000391761,
+    "steps_per_wall_second": 6.055282556967846
+  },
+  "blocks/06-delay": {
+    "bytes": 158130,
+    "policy_pipeline_p95_ms": 723.0070099943986,
+    "seconds_outside_step_timers": 3.534207200027595,
+    "sim_p95_ms": 33.95057499801623,
+    "steps_per_wall_second": 8.143567421634753
+  },
+  "blocks/06-full": {
+    "bytes": 158377,
+    "policy_pipeline_p95_ms": 757.1180850023666,
+    "seconds_outside_step_timers": 3.5473055000184104,
+    "sim_p95_ms": 38.82266500222611,
+    "steps_per_wall_second": 7.436690565880776
+  },
+  "blocks/07-clean": {
+    "bytes": 82840,
+    "policy_pipeline_p95_ms": 777.9054599974188,
+    "seconds_outside_step_timers": 3.5360819000197807,
+    "sim_p95_ms": 44.45806999792694,
+    "steps_per_wall_second": 6.267585025678216
+  },
+  "blocks/07-delay": {
+    "bytes": 155631,
+    "policy_pipeline_p95_ms": 793.9753800004837,
+    "seconds_outside_step_timers": 3.91778330001398,
+    "sim_p95_ms": 45.322305002264294,
+    "steps_per_wall_second": 7.264144823695637
+  },
+  "blocks/07-full": {
+    "bytes": 156000,
+    "policy_pipeline_p95_ms": 821.5733350007212,
+    "seconds_outside_step_timers": 3.680053800031601,
+    "sim_p95_ms": 54.64079000084893,
+    "steps_per_wall_second": 6.804068016186056
+  },
+  "blocks/08-clean": {
+    "bytes": 74306,
+    "policy_pipeline_p95_ms": 748.9426700034528,
+    "seconds_outside_step_timers": 3.2104363999605994,
+    "sim_p95_ms": 39.83345999804441,
+    "steps_per_wall_second": 6.484093206133517
+  },
+  "blocks/08-delay": {
+    "bytes": 181856,
+    "policy_pipeline_p95_ms": 758.1765299990365,
+    "seconds_outside_step_timers": 3.2657590999806416,
+    "sim_p95_ms": 40.62647000137076,
+    "steps_per_wall_second": 7.727076944854024
+  },
+  "blocks/08-full": {
+    "bytes": 181137,
+    "policy_pipeline_p95_ms": 737.4926849988697,
+    "seconds_outside_step_timers": 3.273341000021901,
+    "sim_p95_ms": 37.97588500201527,
+    "steps_per_wall_second": 7.747557802505459
+  },
+  "blocks/09-clean": {
+    "bytes": 69447,
+    "policy_pipeline_p95_ms": 859.9945000016305,
+    "seconds_outside_step_timers": 4.229682700060948,
+    "sim_p95_ms": 50.90285999467596,
+    "steps_per_wall_second": 5.328016750674657
+  },
+  "blocks/09-delay": {
+    "bytes": 167580,
+    "policy_pipeline_p95_ms": 805.3015249937741,
+    "seconds_outside_step_timers": 4.031066199990164,
+    "sim_p95_ms": 44.300280000606975,
+    "steps_per_wall_second": 7.123037706719599
+  },
+  "blocks/09-full": {
+    "bytes": 173901,
+    "policy_pipeline_p95_ms": 898.4398399989003,
+    "seconds_outside_step_timers": 4.028513500059489,
+    "sim_p95_ms": 47.57938000439026,
+    "steps_per_wall_second": 6.530573492789588
+  },
+  "blocks/10-clean": {
+    "bytes": 84195,
+    "policy_pipeline_p95_ms": 828.0421650011702,
+    "seconds_outside_step_timers": 3.9818892999901436,
+    "sim_p95_ms": 52.433710001059794,
+    "steps_per_wall_second": 5.881928587505694
+  },
+  "blocks/10-delay": {
+    "bytes": 158890,
+    "policy_pipeline_p95_ms": 846.8843850037955,
+    "seconds_outside_step_timers": 3.9596132998922258,
+    "sim_p95_ms": 45.78265500131237,
+    "steps_per_wall_second": 6.94403913438219
+  },
+  "blocks/10-full": {
+    "bytes": 159201,
+    "policy_pipeline_p95_ms": 857.0508000029803,
+    "seconds_outside_step_timers": 3.892065800027922,
+    "sim_p95_ms": 43.85978000427712,
+    "steps_per_wall_second": 6.652053154089616
+  },
+  "blocks/11-clean": {
+    "bytes": 62848,
+    "policy_pipeline_p95_ms": 804.2293700025765,
+    "seconds_outside_step_timers": 3.7506602999783354,
+    "sim_p95_ms": 46.014010003273135,
+    "steps_per_wall_second": 5.68732838439313
+  },
+  "blocks/11-delay": {
+    "bytes": 175919,
+    "policy_pipeline_p95_ms": 924.6626899981493,
+    "seconds_outside_step_timers": 4.290565400027845,
+    "sim_p95_ms": 52.224435003517996,
+    "steps_per_wall_second": 6.415514982821142
+  },
+  "blocks/11-full": {
+    "bytes": 169716,
+    "policy_pipeline_p95_ms": 812.0809050000388,
+    "seconds_outside_step_timers": 3.652663000015309,
+    "sim_p95_ms": 44.70034500336622,
+    "steps_per_wall_second": 7.059727974947262
+  },
+  "candidate/00-clean": {
+    "bytes": 76972,
+    "policy_pipeline_p95_ms": 2162.9982350006685,
+    "seconds_outside_step_timers": 101.17129979999663,
+    "sim_p95_ms": 87.1383949985102,
+    "steps_per_wall_second": 0.6962641456098236
+  },
+  "candidate/01-clean": {
+    "bytes": 57206,
+    "policy_pipeline_p95_ms": 1254.2046800008393,
+    "seconds_outside_step_timers": 4.316676999973424,
+    "sim_p95_ms": 73.26758000090194,
+    "steps_per_wall_second": 3.9176223066405904
+  },
+  "candidate/02-clean": {
+    "bytes": 67893,
+    "policy_pipeline_p95_ms": 1384.0812599992205,
+    "seconds_outside_step_timers": 4.3802435000070545,
+    "sim_p95_ms": 52.722259998699876,
+    "steps_per_wall_second": 4.353400481226014
+  },
+  "candidate/03-clean": {
+    "bytes": 78263,
+    "policy_pipeline_p95_ms": 1461.0957000013514,
+    "seconds_outside_step_timers": 3.7854214000035427,
+    "sim_p95_ms": 66.42972499867028,
+    "steps_per_wall_second": 4.071106419688351
+  },
+  "candidate/04-clean": {
+    "bytes": 85993,
+    "policy_pipeline_p95_ms": 1351.4996699983383,
+    "seconds_outside_step_timers": 4.310283100003289,
+    "sim_p95_ms": 78.35412499953236,
+    "steps_per_wall_second": 4.19662307533257
+  },
+  "candidate/05-clean": {
+    "bytes": 67837,
+    "policy_pipeline_p95_ms": 968.0692999972962,
+    "seconds_outside_step_timers": 73.5403815000027,
+    "sim_p95_ms": 54.22859999816865,
+    "steps_per_wall_second": 0.8941080100159852
+  },
+  "candidate/06-clean": {
+    "bytes": 89341,
+    "policy_pipeline_p95_ms": 970.2752549997967,
+    "seconds_outside_step_timers": 4.06044730006397,
+    "sim_p95_ms": 59.29470999799378,
+    "steps_per_wall_second": 5.283757621980341
+  },
+  "candidate/07-clean": {
+    "bytes": 84246,
+    "policy_pipeline_p95_ms": 945.2097200002754,
+    "seconds_outside_step_timers": 4.5795797000319,
+    "sim_p95_ms": 55.03273999929661,
+    "steps_per_wall_second": 5.379626043542793
+  },
+  "candidate/08-clean": {
+    "bytes": 75900,
+    "policy_pipeline_p95_ms": 900.8640100000775,
+    "seconds_outside_step_timers": 4.144759900045756,
+    "sim_p95_ms": 48.43965000036403,
+    "steps_per_wall_second": 5.390278031766626
+  },
+  "candidate/09-clean": {
+    "bytes": 77006,
+    "policy_pipeline_p95_ms": 939.9993249990075,
+    "seconds_outside_step_timers": 3.7061838000227,
+    "sim_p95_ms": 43.85319499997422,
+    "steps_per_wall_second": 5.506730481237113
+  },
+  "candidate/10-clean": {
+    "bytes": 79217,
+    "policy_pipeline_p95_ms": 959.1591399988828,
+    "seconds_outside_step_timers": 3.9744074999834993,
+    "sim_p95_ms": 45.7291599977907,
+    "steps_per_wall_second": 5.557352338300515
+  },
+  "candidate/11-clean": {
+    "bytes": 61673,
+    "policy_pipeline_p95_ms": 925.8591050023825,
+    "seconds_outside_step_timers": 3.7247041000664467,
+    "sim_p95_ms": 45.34900499893411,
+    "steps_per_wall_second": 5.130186205879379
+  },
+  "layouts/smolvla_contiguous-1726": {
+    "bytes": 79150,
+    "policy_pipeline_p95_ms": 770.6821399959153,
+    "seconds_outside_step_timers": 76.17104829999153,
+    "sim_p95_ms": 61.92371999932221,
+    "steps_per_wall_second": 0.8626954599440824
+  },
+  "layouts/smolvla_contiguous-1727": {
+    "bytes": 75222,
+    "policy_pipeline_p95_ms": 872.3557599980268,
+    "seconds_outside_step_timers": 4.438784900019527,
+    "sim_p95_ms": 58.14545999746769,
+    "steps_per_wall_second": 5.0574908190436805
+  },
+  "layouts/smolvla_contiguous-1728": {
+    "bytes": 79394,
+    "policy_pipeline_p95_ms": 758.8788399996702,
+    "seconds_outside_step_timers": 6.314868900015426,
+    "sim_p95_ms": 52.45986000081757,
+    "steps_per_wall_second": 4.847981558932474
+  },
+  "layouts/smolvla_plus-1726": {
+    "bytes": 76080,
+    "policy_pipeline_p95_ms": 905.3771700037032,
+    "seconds_outside_step_timers": 47.696878900009324,
+    "sim_p95_ms": 56.44081499776802,
+    "steps_per_wall_second": 1.2657478445699495
+  },
+  "layouts/smolvla_plus-1727": {
+    "bytes": 73762,
+    "policy_pipeline_p95_ms": 885.7843800007687,
+    "seconds_outside_step_timers": 4.207502199991723,
+    "sim_p95_ms": 48.277560001224636,
+    "steps_per_wall_second": 4.971354811909963
+  },
+  "layouts/smolvla_plus-1728": {
+    "bytes": 75252,
+    "policy_pipeline_p95_ms": 984.7358399987568,
+    "seconds_outside_step_timers": 5.399112800056173,
+    "sim_p95_ms": 48.38976000028196,
+    "steps_per_wall_second": 4.38937728126853
+  },
+  "stress_pair/00-delay": {
+    "bytes": 164300,
+    "policy_pipeline_p95_ms": 959.0421750042875,
+    "seconds_outside_step_timers": 74.69548590006889,
+    "sim_p95_ms": 51.45992999532609,
+    "steps_per_wall_second": 2.0301837626276464
+  },
+  "stress_pair/01-delay": {
+    "bytes": 160294,
+    "policy_pipeline_p95_ms": 965.6782300007762,
+    "seconds_outside_step_timers": 3.9536084000283154,
+    "sim_p95_ms": 46.07672500242187,
+    "steps_per_wall_second": 6.496348607673621
+  },
+  "stress_pair/02-delay": {
+    "bytes": 157015,
+    "policy_pipeline_p95_ms": 896.6677600008547,
+    "seconds_outside_step_timers": 3.789893899956951,
+    "sim_p95_ms": 45.55333999887805,
+    "steps_per_wall_second": 6.661676445216414
+  },
+  "stress_pair/03-delay": {
+    "bytes": 166181,
+    "policy_pipeline_p95_ms": 971.827274998213,
+    "seconds_outside_step_timers": 3.642165000019304,
+    "sim_p95_ms": 44.52363499985949,
+    "steps_per_wall_second": 6.415602184605319
+  },
+  "stress_pair/04-delay": {
+    "bytes": 158830,
+    "policy_pipeline_p95_ms": 956.7744549942286,
+    "seconds_outside_step_timers": 3.936843400108046,
+    "sim_p95_ms": 46.39679000174508,
+    "steps_per_wall_second": 6.424906638879194
+  },
+  "stress_pair/05-delay": {
+    "bytes": 174309,
+    "policy_pipeline_p95_ms": 879.9067549964091,
+    "seconds_outside_step_timers": 3.8826100000951556,
+    "sim_p95_ms": 43.57544499762298,
+    "steps_per_wall_second": 6.849714748920757
+  },
+  "stress_pair/06-delay": {
+    "bytes": 158730,
+    "policy_pipeline_p95_ms": 958.8781249942255,
+    "seconds_outside_step_timers": 3.8919519999762997,
+    "sim_p95_ms": 48.16337500196823,
+    "steps_per_wall_second": 6.337617526291231
+  },
+  "stress_pair/07-delay": {
+    "bytes": 161107,
+    "policy_pipeline_p95_ms": 900.2788950012472,
+    "seconds_outside_step_timers": 3.985954599986144,
+    "sim_p95_ms": 39.16675499713163,
+    "steps_per_wall_second": 6.709753716141598
+  },
+  "stress_pair/08-delay": {
+    "bytes": 182007,
+    "policy_pipeline_p95_ms": 805.1533299985748,
+    "seconds_outside_step_timers": 3.190527299993846,
+    "sim_p95_ms": 40.39289999927858,
+    "steps_per_wall_second": 7.573079381269633
+  },
+  "stress_pair/09-delay": {
+    "bytes": 184902,
+    "policy_pipeline_p95_ms": 877.5447450014323,
+    "seconds_outside_step_timers": 3.2410307999525685,
+    "sim_p95_ms": 48.49994000469449,
+    "steps_per_wall_second": 6.668838505280558
+  },
+  "stress_pair/10-delay": {
+    "bytes": 167367,
+    "policy_pipeline_p95_ms": 899.166075002722,
+    "seconds_outside_step_timers": 3.878131800061965,
+    "sim_p95_ms": 46.72093000517634,
+    "steps_per_wall_second": 6.736914866522605
+  },
+  "stress_pair/11-delay": {
+    "bytes": 174395,
+    "policy_pipeline_p95_ms": 895.7112349999078,
+    "seconds_outside_step_timers": 3.7997730000133743,
+    "sim_p95_ms": 47.518220001802526,
+    "steps_per_wall_second": 6.787597046131697
+  }
+}
