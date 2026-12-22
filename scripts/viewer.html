@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RolloutDelta • Matched trajectories</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f3;color:#182f36;font:16px/1.5 system-ui;margin:0}
+main{max-width:1090px;margin:0 auto;padding:32px 5%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #b9cfca;padding-bottom:14px}
+h1{font-size:clamp(27px,5vw,44px);letter-spacing:-.04em;margin:.55em 0 0}p{color:#47646a;margin:4px 0 18px}
+article{background:white;padding:20px;border:1px solid #dbe1e2;border-radius:12px}select,button{background:#fff;color:inherit;font:inherit;border:1px solid #b9cfca;border-radius:6px;padding:6px 10px}
+button{cursor:pointer}nav{margin:0 0 6px}#series{display:flex;gap:9px 20px;flex-wrap:wrap;margin-top:16px;font-size:14px}svg{width:100%;display:block}input[type=range]{flex:1;min-width:120px;accent-color:#05766e}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;margin-top:13px}td,th{border-bottom:1px solid #dbe1e2;padding:8px 6px;font-variant-numeric:tabular-nums}th{font-weight:500;color:#47646a}small{display:block;margin-top:15px;color:#47646a}output{font-variant-numeric:tabular-nums}
+</style>
+<main><header><b>RolloutDelta</b><span>LIBERO spatial &nbsp; / &nbsp; 20 Hz</span></header><h1>Matched trajectories</h1>
+<p id="scene"></p><article><nav><label>Block <select id="block"></select></label>
+<select id="metric" aria-label="Metric"><option>Horizontal bowl to plate distance (cm)</option><option>Bowl rise since step 1 (cm)</option><option>Finger contact with bowl (0 or 1)</option><option>Applied gripper command</option></select></nav>
+<div id="series"></div>
+<svg viewBox="0 0 880 240" role="img" aria-label="Stepwise trajectories across selected conditions"></svg>
+<footer><button id="play">Play</button><input aria-label="Control step" type="range" min="1" max="220" value="70" id="step"><output></output></footer>
+<div style="overflow:auto"><table><thead><tr><th>Condition</th><th>Value</th><th>Steps</th><th>Final observation</th></tr></thead><tbody></tbody></table></div></article>
+<small>Each trace ends at its last control. A dash means the episode has ended. A finger contact alone cannot establish a grasp. The clean and delayed arms are paired within each block. The Plus delay arm is exploratory.</small></main>
+<script>
+const data=__DATA__, $=s=>document.querySelector(s), block=$('#block'),metric=$('#metric'),step=$('#step'),play=$('#play')
+data.blocks.forEach((_,i)=>block.add(new Option(('0'+i).slice(-2),i)))
+data.names.forEach((n,i)=>$('#series').insertAdjacentHTML('beforeend','<label style="color:'+data.colors[i]+'"><input type="checkbox" checked> '+n+'</label>'))
+const checks=[...document.querySelectorAll('input[type=checkbox]')]
+function draw(){
+const rows=data.blocks[block.selectedIndex],m=metric.selectedIndex,t=Number(step.value),s=rows[0]
+$('#scene').textContent='Task '+s.task+'   ·   Initial state '+s.start+'   ·   Policy seed '+s.seed
+let values=rows.flatMap((r,i)=>checks[i].checked?r.trace.map(v=>v[m]):[]),lo=Math.min(0,...values),hi=Math.max(1,...values)
+const x=i=>55+800*i/219,y=v=>197-173*(v-lo)/(hi-lo)
+let svg=''
+for(let i=0;i<=4;i++){
+const v=lo+(hi-lo)*i/4
+svg+='<path d="M55 '+y(v)+'h800" stroke="#e2e9eb"/><text x="45" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(1)+'</text>'
+}
+for(let k of [1,40,80,120,160,200,220])svg+='<text x="'+x(k-1)+'" y="224" text-anchor="middle">'+k+'</text>'
+let table=''
+rows.forEach((r,i)=>{
+if(!checks[i].checked)return
+let v=r.trace[t-1]?.[m],c=data.colors[i]
+svg+='<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+r.trace.map((p,k)=>x(k)+','+y(p[m])).join(' ')+'"/>'
+if(v!==undefined)svg+='<circle cx="'+x(t-1)+'" cy="'+y(v)+'" r="5" fill="'+c+'"/>'
+table+='<tr><td style="color:'+c+'">'+data.names[i]+'</td><td>'+(v===undefined?'—':v.toFixed(2))+'</td><td>'+r.trace.length+'</td><td>'+r.result+'</td></tr>'
+})
+$('svg').innerHTML='<g fill="#47646a" font-size="13">'+svg+'</g><path d="M'+x(t-1)+' 16v188" stroke="#182f36" stroke-dasharray="4 3"/>'
+$('tbody').innerHTML=table
+$('output').textContent='Step '+t+' / 220'
+}
+let timer
+play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Play';return}if(+step.value===220)step.value=1;play.textContent='Pause';timer=setInterval(()=>{step.stepUp();draw();if(+step.value===220)play.click()},50)}
+document.addEventListener('input',draw);draw()
+</script></html>
