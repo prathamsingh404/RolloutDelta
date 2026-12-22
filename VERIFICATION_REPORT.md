@@ -23,6 +23,8 @@ All direct reproduction commands are in [the README](README.md). Use fresh outpu
 
 [Run 50963913669](https://github.com/prathamsingh404/RolloutDelta/actions/runs/50963913669) passed 78 Windows tests. Five real rendering cases failed during context construction because the hosted Windows runner lacked WGL support. All five passed locally. The workflow now runs the 78 non-graphics tests on Windows and all 83 on Ubuntu with software OpenGL under Xvfb. A missing graphics implementation in the rendering job is still a failure.
 
+[Run 50964276150](https://github.com/prathamsingh404/RolloutDelta/actions/runs/50964276150) passed Windows verification and 82 of 83 Linux tests, including every rendering case. A cross-platform replay of the Windows push bundle retained its outcome but failed a byte-exact assertion. Keep the same-platform exact checks. Test the published case separately on Linux against its recorded outcome, step count, applied controls, sub-millimeter position difference and an independent status calculation. This is a separate portability diagnostic added after observing a discrepancy. It never changes the replay classification or oracle threshold.
+
 ## Historical pilot verification
 
 

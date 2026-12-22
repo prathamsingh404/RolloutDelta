@@ -1,4 +1,5 @@
 import json
+import sys
 from pathlib import Path
 
 from rollout_delta.bundle import read
@@ -11,7 +12,25 @@ def test_published():
     assert len(entries(base / "corpus")) == 2
     for name in ("original", "reduced", "nominal", "slow"):
         read(base / name)
-    assert replay(base / "reduced")["status"] == "exact"
+    # This checked-in reference was produced on Windows. Same-host exactness
+    # is also required independently in test_replay on every platform.
+    published = replay(base / "reduced")
+    assert published["same_outcome"] and published["same_length"]
+    assert published["outcome"] == "TASK_TIMEOUT" and published["steps"] == 60
+    assert published["max_absolute"]["applied"] == 0.0
+    if sys.platform == "win32":
+        assert published["status"] == "exact"
+    else:
+        peak = max(published["max_absolute"].values())
+        assert published["status"] == (
+            "exact"
+            if peak == 0
+            else "within_tolerance"
+            if peak <= 1e-8
+            else "outcome_reproduced"
+        )
+        assert published["block_displacement_m"] < 0.001
+
     for row in json.loads((base / "summary.json").read_text())["reduction"]:
         r = json.loads((base / (row["strategy"] + ".json")).read_text())
         assert row["used"] == len(r["trials"]) <= r["limit"]
