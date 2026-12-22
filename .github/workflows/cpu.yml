@@ -14,6 +14,9 @@ jobs:
       - run: python -m pip install -c requirements.lock ".[dev]"
       - run: ruff check src tests scripts
       - run: python -m pytest -q --junitxml=cpu.xml
+      - run: mypy src
+      - run: python scripts/extension.py evidence/extension --verify
+      - run: python scripts/warehouse.py runs/results.sqlite
       - run: rollout-delta replay --artifact evidence/bench/reduced --mode closed-loop
       - run: rollout-delta regression run --corpus evidence/bench/corpus --reference configs/policies/reference.yaml --candidate configs/policies/reference.yaml --output runs/check
       - uses: actions/upload-artifact@v4

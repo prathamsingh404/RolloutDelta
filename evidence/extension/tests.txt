@@ -1,0 +1,34 @@
+........................................................................ [ 86%]
+...........                                                              [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.11.16-final-0 _______________
+
+Name                              Stmts   Miss  Cover
+-----------------------------------------------------
+src\rollout_delta\__init__.py         2      0   100%
+src\rollout_delta\__main__.py         2      2     0%
+src\rollout_delta\bench.py           66     45    32%
+src\rollout_delta\bundle.py         114     20    82%
+src\rollout_delta\checkpoint.py      67     43    36%
+src\rollout_delta\cli.py            164     17    90%
+src\rollout_delta\diagnose.py        42      2    95%
+src\rollout_delta\disturb.py         25      0   100%
+src\rollout_delta\doctor.py          30     21    30%
+src\rollout_delta\engine.py          63      3    95%
+src\rollout_delta\geometry.py        32     18    44%
+src\rollout_delta\journal.py         56      5    91%
+src\rollout_delta\layouts.py         36     36     0%
+src\rollout_delta\oracle.py          29      2    93%
+src\rollout_delta\push.py            63      3    95%
+src\rollout_delta\reduce.py         110     15    86%
+src\rollout_delta\regression.py     109      5    95%
+src\rollout_delta\replay.py          53      6    89%
+src\rollout_delta\report.py          90     90     0%
+src\rollout_delta\robot.py          153    137    10%
+src\rollout_delta\scheduler.py       92      7    92%
+src\rollout_delta\schema.py          63      2    97%
+src\rollout_delta\search.py          63      4    94%
+src\rollout_delta\workers.py         84     24    71%
+-----------------------------------------------------
+TOTAL                              1608    507    68%
+83 passed in 33.37s
