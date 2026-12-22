@@ -39,7 +39,7 @@ def plan(root, jobs, profile="smoke", limit=None, seconds=None):
         )
 
 
-def resume(root, worker=attempt):
+def _serial(root, worker):
     from .bundle import read, write
 
     root = Path(root)
@@ -121,3 +121,26 @@ def verify(root):
         if not results:
             raise ValueError("empty experiment")
         return results
+
+
+def resume(root, worker=attempt, *, workers=1, timeout=None, retries=0):
+    import math
+
+    from .workers import isolated
+
+    root = Path(root)
+    if not (root / "jobs.sqlite").is_file():
+        raise FileNotFoundError(root)
+    if (
+        not 1 <= workers <= 16
+        or retries < 0
+        or (timeout is not None and not 0 < timeout < math.inf)
+    ):
+        raise ValueError("invalid execution bounds")
+    # A second SQLite file holds the local coordinator lock across job commits.
+    with contextlib.closing(sqlite3.connect(root / "owner.sqlite", timeout=0)) as owner:
+        owner.execute("BEGIN EXCLUSIVE")
+        if workers == 1 and timeout is None and retries == 0:
+            return _serial(root, worker)
+        with contextlib.closing(sqlite3.connect(root / "jobs.sqlite")) as db:
+            return isolated(db, root, worker, workers, timeout, retries)
