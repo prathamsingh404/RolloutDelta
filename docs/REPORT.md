@@ -2,7 +2,7 @@
 
 ## A reproducible failure can still be a poor regression case
 
-We evaluated an official SmolVLA policy on three simulated spatial manipulation tasks. All reached their goal under clean conditions. All timed out with combined image darkening, left-side masking and observation delay. The recorded task-0 timeout replayed exactly in both action playback and fresh policy execution. On two new policy seeds a smaller delay-only case retained the timeout once. That result is inconclusive. In a separate scripted contact task ten strategies found two-factor failures under the same ceiling. Confidence-aware search did not improve the number of confirmed cases.
+We evaluated an official SmolVLA policy on three simulated spatial manipulation tasks. All reached their goal under clean conditions. All timed out with combined image darkening, left-side masking and observation delay. The recorded task-0 timeout replayed exactly in both action playback and fresh policy execution. On two new policy seeds a smaller delay-only case retained the timeout once. That pilot is inconclusive. A separate 12-block transfer test retained all timeouts, clearing a pointwise threshold but missing a simultaneous one. In a separate scripted contact task ten strategies found two-factor failures under the same ceiling. Confidence-aware search did not improve the number of confirmed cases.
 
 ### Question and prior work
 
@@ -42,7 +42,7 @@ All methods retained two factors. The statistical selector used 147 starts and r
 
 H1 has a positive example on push only. H2 did not gain an additional confirmed case under the common cap. H3 has a descriptive positive example in the scripted workload. These data cannot rank selectors across tasks. The CPU trial sets use overlapping seeds and compare different decision rules. The slow-controller fixture triggered one confirmed regression and one inconclusive comparison. It is a test of the gate, not evidence of a newly learned policy.
 
-### Limits and next study
+### Pilot limits and design of the follow-up
 
 Fix the preprocessing contract before comparing models. Vary initial states independently of policy seeds. Preselect a larger task set and trial count, report confidence widths and preserve failures of the simulator separately. A broad timeout category can hide different mechanisms. Neither deletion nor temporal association proves causation. One GPU, one checkpoint, limited task selection, simulated contacts and a custom horizon limit generalization. Human and physical safety are outside this evaluation.
 
@@ -51,3 +51,32 @@ Fix the preprocessing contract before comparing models. Vary initial states inde
 Use the README installation and benchmark commands. Run scripts/audit.py to check the published records. The raw GPU evidence is under evidence/vla and evidence/confirm. The CPU trace for each method is under evidence/bench. Regenerate figures with rollout-delta report generate --experiment evidence/bench. Consult the verification record for test scope and docs/LIMITATIONS.md for outstanding work.
 
 ![Recorded signals and observed decisions](../evidence/bench/execution.png)
+
+## A fresh test of the eight-step delay
+
+The original two-seed result remains inconclusive. For a separate transfer study we fixed contiguous camera tensors and drew twelve blocks with replacement. Each block samples one of three spatial tasks, one of its first twenty starts and a 31-bit policy seed. Starting simulator states matched across arms. We kept the 220-control horizon and timeout threshold of 0.70. The 400 ms delay applies to observations, including the proprioceptive state. Full stress also darkens and masks both cameras.
+
+### Results and uncertainty
+
+All twelve clean reference runs succeeded. All twelve full and all twelve delay-only runs timed out. The pointwise exact 95% lower bound for timeout under either stress was 0.735. The clean upper bound was 0.265. With the error budget split among three two-sided intervals, the lower bound drops to 0.671 and the clean upper bound rises to 0.329. The individual intervals clear the original gate. The simultaneous intervals leave it unresolved.
+
+### Two checkpoints
+
+We matched the executed action count at ten. The Plus release normally consumes fifty. Its twelve clean tasks all succeeded. Its exploratory delay runs all timed out. Both paired comparisons gave zero discordances, with a conservative 95% interval of -0.306 to 0.306 on the difference in success probability. A separate set of three LIBERO-Plus layouts succeeded with both models. Six trials cannot characterize a benchmark suite.
+
+![Timeout intervals](../evidence/extension/trajectories.png)
+
+## What changed before timeout?
+
+We reconstructed the bowl-on-plate condition from the body positions and contact pairs. It agreed with the simulator predicate in all 10,550 recorded controls across the 66 follow-up episodes. The two reference stress conditions had identical terminal labels but agreed in only nine of twelve contact and lift descriptions. Finger contact with a bowl does not establish a secure grasp. The chart on the right follows one removal order on the original task and seed. Each step ending at 220 timed out. A shorter trajectory ended in success.
+
+![Contact patterns and removal waterfall](../evidence/extension/signals.png)
+
+### Replay and recovery
+
+Open-loop playback of block 00 with delay reproduced physics and timeout. An image digest differed at zero-based step 30. Closed-loop replay was exact. Removing delay restored success in 99 controls. Re-rendering the movie matched all camera hashes on a second attempt. Thus even the same machine can exhibit visual variation. Separately, the three-factor case resumed exactly with three pending actions after a 37-command prefix. A forced exit in policy sampling cost one infrastructure attempt and the next process completed the clean task.
+
+### Reproduction and scope
+
+Use the README follow-up commands and the two tables of outcomes in evidence/extension. Single-device allocator peaks were 1,278,196,224 bytes allocated and 2,474,639,360 reserved across the 66 runs. The device trace includes other work. Match the full horizon, reset sequence, tensor layout and normalization before any comparisons. No real-robot validation, policy ranking or general failure-mechanism claim follows from these results.
+

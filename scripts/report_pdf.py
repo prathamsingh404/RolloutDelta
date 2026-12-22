@@ -65,6 +65,6 @@ for i, page in enumerate(
     doc.drawString(
         48, 34, "Pratham Singh     /     github.com/prathamsingh404/RolloutDelta"
     )
-    doc.drawRightString(564, 34, f"{i:02d}    /    04")
+    doc.drawRightString(564, 34, f"{i:02d}    /    06")
     doc.showPage()
 doc.save()
