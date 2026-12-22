@@ -18,6 +18,7 @@ robot=["lerobot[smolvla,libero]==0.4.4","hf-libero==0.1.6"]
 where=["src"]
 [tool.pytest.ini_options]
 testpaths=["tests"]
+markers=["graphics: requires an OpenGL context for real MuJoCo rendering"]
 [tool.ruff]
 target-version="py311"
 [tool.mypy]

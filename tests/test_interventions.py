@@ -10,11 +10,11 @@ from rollout_delta.schema import FACTORS, Factor, Scenario
 @pytest.mark.parametrize(
     "k,v,field",
     [
-        ("camera", 15, "rgb"),
-        ("light", -0.95, "rgb"),
-        ("brightness", 0.4, "rgb"),
-        ("noise", 0.15, "rgb"),
-        ("occlusion", 0.35, "rgb"),
+        pytest.param("camera", 15, "rgb", marks=pytest.mark.graphics),
+        pytest.param("light", -0.95, "rgb", marks=pytest.mark.graphics),
+        pytest.param("brightness", 0.4, "rgb", marks=pytest.mark.graphics),
+        pytest.param("noise", 0.15, "rgb", marks=pytest.mark.graphics),
+        pytest.param("occlusion", 0.35, "rgb", marks=pytest.mark.graphics),
         ("position", 0.02, "q"),
         ("mass", 0.5, "q"),
         ("friction", 2, "q"),

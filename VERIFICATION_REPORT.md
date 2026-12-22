@@ -19,6 +19,10 @@ Windows x64, CPython 3.11.16. See the [test output](evidence/extension/tests.txt
 
 All direct reproduction commands are in [the README](README.md). Use fresh output directories. The generated media and local SQLite files are reproducible outputs. The source arrays are kept in Git. The README documents the original two-seed result and the independent extension separately.
 
+## Hosted runner qualification
+
+[Run 50963913669](https://github.com/prathamsingh404/RolloutDelta/actions/runs/50963913669) passed 78 Windows tests. Five real rendering cases failed during context construction because the hosted Windows runner lacked WGL support. All five passed locally. The workflow now runs the 78 non-graphics tests on Windows and all 83 on Ubuntu with software OpenGL under Xvfb. A missing graphics implementation in the rendering job is still a failure.
+
 ## Historical pilot verification
 
 
