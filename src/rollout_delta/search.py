@@ -49,11 +49,14 @@ def ddmin(xs, accept):
     return xs
 
 
-def hierarchical(xs, accept):
+def hierarchical(xs, accept, groups=None):
     from .schema import FACTORS
 
-    for group in dict.fromkeys(FACTORS[f.kind][3] for f in xs):
-        sub = tuple(f for f in xs if FACTORS[f.kind][3] != group)
+    def family(f):
+        return (groups or {}).get(f.kind, FACTORS[f.kind][3])
+
+    for group in dict.fromkeys(family(f) for f in xs):
+        sub = tuple(f for f in xs if family(f) != group)
         if accept(sub):
             xs = sub
     return greedy(xs, accept)

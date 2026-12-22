@@ -28,6 +28,7 @@ def reduce_case(
     oracle=Oracle(),
     worker=attempt,
     weights=None,
+    groups=None,
 ):
     """Search decisions are exploratory. Holdout is never consulted by the selector."""
     if (
@@ -37,6 +38,11 @@ def reduce_case(
         or seconds <= 0
     ):
         raise ValueError("invalid request")
+    if groups and (
+        set(groups) - {f.kind for f in s.factors}
+        or not all(isinstance(g, str) and g for g in groups.values())
+    ):
+        raise ValueError("invalid grouping")
     weights = weights or {}
     if any(not 0 < w < 1e9 for w in weights.values()):
         raise ValueError("weights must be positive")
@@ -149,6 +155,8 @@ def reduce_case(
                 random.Random(s.seed).shuffle(options)
                 for xs in options:
                     accept(xs)
+            elif strategy == "hierarchical":
+                search.hierarchical(s.factors, accept, groups)
             elif weights and strategy == "exhaustive":
                 for xs in sorted(search.subsets(s.factors), key=cost):
                     if accept(xs):
@@ -183,6 +191,8 @@ def reduce_case(
     )
     return dict(
         strategy=strategy,
+        weights=weights,
+        groups=groups,
         target=target,
         original=s.model_dump(mode="json"),
         reduced=s.change(factors=best).model_dump(mode="json"),

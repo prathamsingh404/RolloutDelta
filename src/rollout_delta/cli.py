@@ -87,6 +87,20 @@ def parser():
         ("threshold", 0.7),
     ]:
         a.add_argument("--" + k, type=type(v), default=v)
+    a.add_argument("--groups", type=json.loads)
+    a.add_argument("--weights", type=json.loads)
+    a.add_argument("--resume", action="store_true")
+    for name in ("run", "stress", "discover", "experiment"):
+        sub = commands.choices[name]
+        if name != "experiment":
+            sub.add_argument("--jobs", type=int)
+        sub.add_argument("--workers", type=int, default=1)
+        sub.add_argument(
+            "--timeout",
+            type=float,
+            help="Seconds per isolated process including startup",
+        )
+        sub.add_argument("--retries", type=int, default=0)
     return p
 
 
@@ -119,7 +133,7 @@ def dispatch(a):
     if c == "experiment":
         if op == "verify":
             return verify(a.path)
-        return resume(a.path)
+        return resume(a.path, workers=a.workers, timeout=a.timeout, retries=a.retries)
     if c in ("run", "stress", "discover", "diagnose", "benchmark"):
         s = Scenario.read(a.config)
         if c == "benchmark":
@@ -139,14 +153,19 @@ def dispatch(a):
             return result["interactions"]
         if a.max_rollouts < 1:
             raise ValueError("positive budget required")
+        count = a.jobs if a.jobs is not None else a.max_rollouts
+        if not 1 <= count <= a.max_rollouts:
+            raise ValueError("invalid job count")
         if c == "discover":
             from .bench import discover
 
-            jobs = discover(s, a.method, a.max_rollouts)
+            jobs = discover(s, a.method, count)
         else:
-            jobs = (s.change(seed=(s.seed + i) % 2**32) for i in range(a.max_rollouts))
+            jobs = (s.change(seed=(s.seed + i) % 2**32) for i in range(count))
         plan(a.output, jobs, a.profile, a.max_rollouts)
-        result = resume(a.output)
+        result = resume(
+            a.output, workers=a.workers, timeout=a.timeout, retries=a.retries
+        )
         if set(result) - set(VALID):
             raise ValueError(f"{result} inspect {a.output}/jobs.sqlite")
         return result
@@ -155,29 +174,26 @@ def dispatch(a):
 
         return replay(a.artifact, a.mode, a.remove_perturbation)
     if c == "reduce":
-        from .reduce import Oracle, reduce_case
+        from .journal import persistent
+        from .oracle import Oracle
 
         ep = read(a.artifact)
         out = Path(a.output)
-        out.mkdir(parents=True, exist_ok=False)
-        from .engine import attempt
-
-        witnesses = {}
-
-        def record(s):
-            trial = attempt(s)
-            if s.seed == ep.scenario.seed and trial.category == ep.category:
-                witnesses[s.identity] = trial
-            return trial
-
-        result = reduce_case(
+        if a.resume and (
+            not (out / "trials.sqlite").exists() or (out / "bundle").exists()
+        ):
+            raise ValueError("no interrupted reduction")
+        out.mkdir(parents=True, exist_ok=a.resume)
+        result, witnesses = persistent(
+            out,
             ep.scenario,
             ep.category,
             a.strategy,
             a.max_rollouts,
             a.seconds,
             Oracle(a.min_trials, a.max_trials, a.confidence, a.threshold),
-            worker=record,
+            groups=a.groups,
+            weights=a.weights,
         )
         dump(out / "result.json", result)
         if result["stop"] in ("execution_error", "cancelled"):
